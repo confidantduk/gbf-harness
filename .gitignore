@@ -1,0 +1,9 @@
+.in_use/
+*.plugin
+.DS_Store
+__pycache__/
+*.pyc
+# personal data never belongs in Core
+roster_state.json
+gbf_account_*.md
+gbf_roster_*.md

@@ -1,0 +1,11 @@
+{
+  "name": "gbf-harness",
+  "version": "1.5.16",
+  "description": "Granblue Fantasy endgame harness: game model, wiki lookup, damage calc, roster import, team and grid building, session retro.",
+  "license": "MIT",
+  "keywords": [
+    "granblue-fantasy",
+    "gbf",
+    "skills"
+  ]
+}
