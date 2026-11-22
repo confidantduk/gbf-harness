@@ -1,5 +1,8 @@
 # gbf-harness changelog
 
+## Repo (2026-11-22, no plugin change)
+- `.claude-plugin/marketplace.json` added so the repo installs with `/plugin marketplace add confidantduk/gbf-harness`; README Setup leads with it.
+
 ## 1.5.16 (2026-11-22)
 - gbf-world entities.md and gbf-wiki-nav in-game-checks.md: support summon HP settled. gbf.wiki/Party says equipped summons' ATK and HP apply to the party excluding support summons; its aura applies in full and stacks with the main aura.
 

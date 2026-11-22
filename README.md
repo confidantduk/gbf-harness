@@ -26,7 +26,12 @@ Core names capabilities ("a logged-in browser"), never products. If a capability
 
 ## Setup
 
-1. Install the plugin: download the latest `.plugin` file from Releases and open it in Claude, or clone this repo and zip its contents (not the folder) into `gbf-harness.plugin`. On another LLM, load each skill's `SKILL.md` (and the `references/` files it names) as instructions or knowledge files; the skills name capabilities, not one product's tools.
+1. Install the plugin. In Claude Code:
+   ```
+   /plugin marketplace add confidantduk/gbf-harness
+   /plugin install gbf-harness@gbf-harness
+   ```
+   In the Claude app, download the latest `.plugin` file from Releases and open it in Claude. On another LLM, load each skill's `SKILL.md` (and the `references/` files it names) as instructions or knowledge files; the skills name capabilities, not one product's tools.
 2. Copy `PROFILE-TEMPLATE.md` into wherever your LLM keeps persistent notes and fill it in. Every setting has a neutral default, so a blank profile still works.
 3. Read `ADAPTERS.md` and note which capabilities your setup has.
 4. Optional: keep account notes per element (grids, constraints), raid notes per fight (from `gbf-wiki-nav` `references/dossier-template.md`) and kit cards for built units (`references/kit-card-template.md`).
