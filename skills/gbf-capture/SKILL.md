@@ -1,27 +1,28 @@
 ---
 name: gbf-capture
-description: Capture a Granblue Fantasy (GBF) player's weapons, summons or characters (incl. stashes, uncaps, SL, awakenings, Odious Exorcision) straight from the logged-in game page via a browser the LLM can drive, without the GBF Roster extension. Use when the player asks to take stock, refresh or re-read their inventory, an export is stale or incomplete, or a question needs Exorcision levels. Optional adapter; needs the `game_capture` capability and the player's opt-in.
+description: "Capture a Granblue Fantasy (GBF) player's weapons, summons or characters (incl. stashes, uncaps, SL, awakenings, Odious Exorcision and Befoulment) or a party deck straight from the logged-in game page via a browser the LLM can drive, without the GBF Roster extension. Use when the player asks to take stock, refresh or re-read their inventory, an export is stale or incomplete, or a question needs Exorcision levels. Optional adapter; needs the `game_capture` capability and the player's opt-in."
 ---
 
 # GBF Capture
 
-Optional adapter for the `game_capture` capability (see ADAPTERS.md). Reads the game's own list responses while the LLM pages through read-only screens. Does not use the GBF Roster extension, so its cache limits and wipes don't apply.
+Optional adapter for the `game_capture` capability. Reads the game's own list responses while the LLM pages through read-only screens.
 
 ## Requirements (check all before starting)
 
-1. **Opt-in.** The player has said, in this or a recorded earlier session, that they accept the risk of an agent navigating their logged-in game page. This reads the page's network responses. Check the game's terms. Without opt-in, use `gbf-roster` (extension export) or ask what they own.
-2. **A browser the LLM can drive** in the player's logged-in session. It needs four abilities: navigate, run page JavaScript, click, and read page text. A cloud browser without the player's login cannot do this.
-3. **The game open** on `https://game.granbluefantasy.jp/`. No battle in progress.
-4. **A name source** that maps master_id to name and element: the `gbf-roster` state file or the GBF Roster DB export. The game responses carry no names and no element.
+1. **Opt-in.** The player has said, in this or a recorded earlier session, that they accept the risk of an agent navigating their logged-in game page. Tell a first-time player plainly: this reads the page's network responses, the game's terms may not allow tools like this, and an account penalty can't be ruled out. Without a clear yes, use `gbf-roster` or ask what they own.
+2. **A browser the LLM can drive** in the player's logged-in session, able to navigate, run page JavaScript, click and read page text.
+3. **The game open** on `https://game.granbluefantasy.jp/`, no battle in progress.
 
-If any one is missing, say which and stop. Don't improvise another route.
+If one is missing, say which, then fall back: extension export (`gbf-roster`), else ask the player to list the 10 to 15 items that matter for the question.
+
+**Names.** Responses carry master ids, not names or elements. Best source: the roster state file or a GBF Roster database export. **With neither, capture still works:** filter by element in game so the element is known, then name only the items the question turns on, by id from gbf.wiki (the id is in the page's Other Data and in its image file names) or by asking the player. Leave the rest as `?? (<id>)`.
 
 ## Guardrails
 
-- Only read-only screens: inventory lists, stash lists, party. Never battles, gacha, shops, trades, or any button that spends or changes items (Sell, Reduce, Stash, Unload, Save Custom Filter).
-- The one allowed state change is the list Filter dialog. Record the original filter first, and tell the player at the end what it was and what it is now.
+- Read-only screens only: inventory lists, stash lists, party. Never battles, gacha, shops, trades, or any button that spends or changes items or sets (Sell, Reduce, Stash, Unload, Save).
+- The one allowed state change is the list Filter dialog, and it is always put back (step 7).
 - Human pace: wait 2.5 to 4 s, randomised, between page loads.
-- The hook only observes responses. Never send, replay or edit game requests.
+- The script only observes. Never send, replay or edit game requests.
 - A captcha or verification screen means stop and tell the player. Never attempt it.
 - Never return a request URL or the start-page HTML (they carry session data).
 
@@ -35,25 +36,33 @@ If any one is missing, say which and stop. Don't improvise another route.
 | Stash index | `#container` (each tile's `data-href` holds the stash id) | - |
 | Weapon stash p1 | `#container/list/weapon/<stashId>/<stashNo>` | 20 |
 | Weapon stash pN | `#container/list/weapon/<stashId>/<stashNo>/<page>/list` | 20 |
+| Party deck | `#party/index/<slot><party>/weapon/0` (e.g. 194 = slot 19, party 4) | - |
 
-Read the stash ids live from `#container`; they differ per account.
+Read stash ids live from `#container`; they differ per account.
 
 ## Procedure
 
-1. **Install the hook** (page JS, once per page load; a full reload clears it). Wrap `XMLHttpRequest.open/send`, and on `loadend` with status 200 parse the JSON. When `Array.isArray(d.list)`, push `{options, current, last, count, list}` to `window.__gbfCap` and cap the buffer at ~60.
-2. **Load page 1** of the screen and read `options.filter`. Any non-zero digit means a filter is active (also check `options.rarity`). Record it.
-3. **Set the filter** in the dialog: click Filter, then Reset All, then the pills you want (one element keeps it small), then OK. Confirm `options.filter["6"]` (`100000` fire, `010000` water, `001000` earth, `000100` wind, `000010` light, `000001` dark).
-   - The weapon stash filter is **one setting shared by all stashes**. Set it once.
-4. **Page through** by setting `location.hash`, not by clicking (clicks outrun the loads). Match each response on `current == page`. Page 1 only fires a request on a hash change, so scan from the last page down to 1 when you are already on page 1.
-5. **Trim each item:** `param.id` (instance), `master.id`, `param.level`, `param.evolution`, `param.phase`, `master.max_evolution_level`, `param.skill_level`, `param.arousal.form_name` + `level`, `param.odiant.exorcision_level` / `max_exorcision_level` / `reduction_effect_value`, `is_used`, plus a `location` tag (`inv`, `s1` ... `s6`).
-6. **Verify** that captured rows equal `count` on every screen. If not, re-run that screen.
-7. **Export:** build compact CSV in the page, put it in a `<pre>` between `GBFCAP_BEGIN` / `GBFCAP_END`, read it with the page-text tool, then remove the `<pre>`. Inline JS results truncate at ~1,000 characters, so don't export through them. Split above ~30k characters.
-8. **Resolve names** by joining `master.id` to the name source. Show unknown ids as `?? (<id>)` and tell the player to Sync the extension's DB. Never guess a name.
-9. **Write** a dated capture doc (`gbf_capture_<element>_<kind>_<date>.md`) to persistent notes. It supersedes that element and kind in the roster until the next full import. Report only changes against the previous record, the filter state, and the unknown ids.
+1. **Install** `scripts/capture.js`: run the whole file in the page once. A full reload clears it; hash changes don't.
+2. **Load page 1** of the screen, then `__gbf.status()`. Write down `filter` exactly as returned: that is the player's original filter. `{}` means none.
+3. **Set the filter** if needed: click Filter, Reset All, the pills you want (one element keeps it small), OK. Run `__gbf.clear()` **before** pressing OK. Confirm with `status()`: filter key `6` is the element (`100000` fire, `010000` water, `001000` earth, `000100` wind, `000010` light, `000001` dark).
+   - All weapon stashes share one filter: note it once, set it once, restore it once. The inventory has its own.
+4. **Page through** by setting `location.hash`, not by clicking. Check `__gbf.page(n)` before moving on. A request fires only when the hash changes, so when already on page 1, scan from the last page down to 1.
+5. **Save each screen:** `__gbf.save('inv')`, `save('s1')` ... `save('s6')`. `ok: false` says what is missing; reload those pages and save again. **Never report or store a screen that didn't save as ok**, and never treat items missing from it as sold.
+6. **Export:** `__gbf.out('weapons')`, read the block between `GBFCAP_BEGIN` and `GBFCAP_END` with the page-text tool, repeat for each part, then `__gbf.hide()`. Don't export through the script tool's own result: it truncates at about 1,000 characters.
+7. **Restore the filter.** Reopen the dialog on every screen you changed, set the original pills, OK, and check `status().filter` matches step 2. If it can't be matched, tell the player what it was and what it is now. Do this even if the capture failed part-way.
+8. **Resolve names** (see Names). Befoulment types and known unnamed summons: `references/ids.md`. Never guess a name.
+9. **Store** a dated note, `gbf_capture_<element>_<kind>_<date>.md`, in persistent notes: totals per location, one row per distinct item, notable stash items, changes against the last record. It supersedes the roster for that element and kind only. **No persistent notes:** give the same table in the reply as one copyable block and say to save it.
+10. **Report** only the changes, the unknown ids and the filter state.
+
+## Reading a party deck
+
+Open the party route, then `__gbf.deck()` and read the block (about 25,000 characters; save it to a file and script it when you can). Gives the exact equipped grid, summons, stats and the server's damage estimate: see `gbf-calc` references/estimate-model.md. Note which party was showing first and return to it; whether opening the route changes the selected party is unconfirmed, so tell the player to check.
 
 ## Field notes
 
-- Exorcision **is** in the list response (`param.odiant`). Permeation is not shown here. Befoulment detail lives in `param.augment_skill_info`.
+- `exorcision` is what Odious auras count. Permeation is not shown here.
 - `evolution` 6 with `phase` = transcendence stage. `is_used` is unreliable; confirm in game before a grid recommendation.
-- The element filter is the game's own, so it settles disputes about a weapon's element (e.g. Sanctity Verboten weapons read dark).
-- Typical size: a dark weapon sweep over inventory plus 6 stashes is about 500 rows and about 25 page loads.
+- The element filter is the game's own, so it settles disputes about a weapon's element.
+- Typical size: one element across inventory and 6 stashes was about 500 rows and 25 page loads.
+- Confirmed on weapons (2026-12-07, 2026-12-22), and on summons and characters (2026-12-22). Rings, character awakenings and Dark Opus skill picks are not in the rows.
+- Big stashes of fodder: add the SSR rarity pill so only useful rows load, and say in the note that lower rarities were skipped.

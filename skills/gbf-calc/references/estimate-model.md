@@ -111,6 +111,22 @@ party_HP = param_HP x (1 + HP%) x (1 - HP befoulment)
 ```
 With no HP skills, party HP = param HP.
 
+## Getting the payload
+
+Most players never need this. The on-screen "estimated DMG" number before and after a swap answers most questions. Ask for a payload only when it settles something that number can't.
+
+**By hand (desktop browser, about a minute):**
+1. Set the grid in game, then refresh the party page.
+2. Check that the on-screen "estimated DMG to <element> foes" changed. If it didn't, the copy will be stale.
+3. Open developer tools (F12) > Network > Fetch/XHR. Press Ctrl+F inside the Network panel and search for that on-screen number.
+4. Open the matching request > Response > copy all. Save it as a text file and attach it. Pasting also works but fills about 25,000 characters of the conversation.
+
+One capture per message. Never share the game's start page document: it holds login session data. Never share request addresses or headers.
+
+**Hands-off:** `gbf-capture`, Reading a party deck (opt-in).
+
+**Keep it:** after reading, write a short extract (weapons with skills and levels, summons, param, totals, both estimates; about 2,000 characters) to persistent notes, so no later session needs the raw copy.
+
 ## Payload as ground truth
 
 The deck payload (party screen XHR) carries the server's own numbers. Every path below sits under `deck.pc` (e.g. `deck.pc.damage_info.assumed_advantage_damage`), not at the top level. Before reporting any calc for a grid the player has captured:
@@ -177,7 +193,7 @@ Icon codes are for reading the payload only. Never ask a player to find or name 
 1. **One change per capture.** Each step isolates one column or effect against the previous capture.
 2. **Check MC equip rules before proposing a step.** The MC main hand must be a class specialty type (`job.master.weapon1/weapon2`), and MC element follows the main hand. Judge a capture against the step's purpose, not the literal wording of the plan.
 3. **Name weapons from the roster.** Pick specific owned weapons from the player's roster (no roster: ask what they own), label any skill-type guess as a guess, and let the payload confirm. Re-read the roster for every new step; never reuse a weapon name from an earlier capture without checking it is in the roster. Never phrase a step in payload field names or icon codes.
-4. **Flag stale captures.** If a capture's weapon IDs and estimates exactly match a previous capture, the player copied an old response. Say so before fitting anything.
+4. **Flag stale captures.** If a capture's weapon IDs and estimates exactly match a previous capture, the player copied an old response (or changed the grid without refreshing). Say so before fitting anything.
 5. A class with no specialty or mastery perks on the test weapons (e.g. Priest at ML1 with staff/spear) gives the cleanest param ATK.
 
 ## Open

@@ -7,7 +7,7 @@ description: "Run at the end of any GBF request or line of thought (answer deliv
 
 Purpose: keep the harness friction log current without the player prompting for it, and make sure fixes land in the right place.
 
-The log's location is set by the player's setup (`friction_log` adapter). **No `friction_log` capability:** skip steps 2, 7 and 9's tracker moves; post the rows in the reply instead (one table: ID or `new`, item, layer, fix, plus the evidence lines), and never write a file. The player can paste them into a log later.
+The log's location is set by the player's setup (`friction_log` adapter). **No `friction_log` capability:** skip steps 2, 7 and 9's tracker moves; post the rows in the reply instead (one table: ID or `new`, item, layer, fix, plus the evidence lines), and never write a file. The player can paste them into a log later. A player who has never set up a log, or is new to this: post only the Takeaway line, in plain words, and offer `gbf-setup` once if they have no profile.
 
 ## When to run
 
@@ -48,9 +48,9 @@ Do not run mid-task, on one-line factual answers, or more than once per thread. 
 5. **Neutrality check before any Core edit.** Would the rule be wrong or unhelpful for a new player, a manual player, a whale, an F2P player, a JP reader, or someone on a different LLM? If yes, it is Profile or Adapter, not Core. Core names capabilities ("a logged-in browser"), never products, and never names the player, their roster or their constraints.
 6. **Write one evidence line per hit:** `YYYY-MM-DD | ID | what went wrong (1 line)`. Concrete and specific, no adjectives.
 6b. **Attempt log.** If the thread tested or settled a comp for a fight, append one dated line to that fight's raid notes: comp, result, turn of failure, verdict.
-7. **Write the log back** in full, nothing dropped (no log: the rows stay in the reply, per the note at the top).
+7. **Write to the log.** If the log is short, edit just the rows that changed. If it is too long to rewrite safely, append the new rows and evidence to one inbox note (`friction-inbox.md`) instead of creating a new dated file each time, and merge the inbox when it passes about 10 rows. Check both the log and the inbox for the next free ID, so no ID is used twice. (No log: the rows stay in the reply, per the note at the top.)
 8. **Check the threshold.** If any item is at 3+ votes, flag it.
-9. **When a fix ships into a skill:** edit a copy of the skill and deliver it through the setup's `skill_delivery` capability (no capability: describe the edit for the player to apply), move the row to Shipped with the date and destination file, and remove any copy of that rule from the standing instructions.
+9. **When a fix ships into a skill:** start from the newest source, not from whatever copy is installed: check the version in the shared repository or release first, and take the next free number. Two sessions building from the same base under the same number silently drop one set of fixes. Before moving a row to Shipped, search the new build for the rule's own words. Then edit a copy of the skill and deliver it through the setup's `skill_delivery` capability (no capability: describe the edit for the player to apply), move the row to Shipped with the date and destination file, and remove any copy of that rule from the standing instructions.
 
 ## Output to the player
 

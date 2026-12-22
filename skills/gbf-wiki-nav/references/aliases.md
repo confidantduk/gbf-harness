@@ -29,6 +29,10 @@ Eternals: EN names are the original-language numerals (Eahta, Anre); JP and many
 | Mortality Verboten: Nihuyvintae | ニフイヴィンテ (禁命) | | kamigame, 2026-10-07 |
 | Belmervolk | ベルメルヴォルク (禁栄) | Not ベルマーヴォルク | kamigame, 2026-10-08 |
 | Odious (raid family) | 禁禍 | | kamigame, 2026-10-07 |
+| Virtuosic Mastery Trial (Raid) | 神匠の試練 | | gbf.wiki, 2026-10-13 |
+| Dark Rapture Zero | | Faa0 | unverified (inferred from the Lucilius nickname) |
+| Unite and Fight Nightmare (NM95, NM150 ...) | 95HELL, 150HELL ... | NM (EN) = HELL (JP) | kamigame + gbfguide, 2026-11-21 |
+| Unite and Fight EX chain farm | | SWARM = HORDE (EN guides) | gbfguide, 2026-11-21 |
 
 ## Weapons and summons
 
@@ -37,6 +41,8 @@ Eternals: EN names are the original-language numerals (Eahta, Anre); JP and many
 | Yggdrasil Omega | ユグドラシル・マグナ | | kamigame, 2026-10-07 |
 | Harp of Renunciation | 永遠拒絶の竪琴 | dopus | EN: player, 2026-10-10. JP unverified |
 | Dark Opus (weapon family) | | dopus | player, 2026-10-10 |
+| Zechariah | アバ琴 | | player image match, 2026-11-27 |
+| Omega Rebirth weapons (Omega III) | | M3, Magna III | gbf.wiki series category, 2026-10-21 |
 
 Dark Opus has a Renunciation series and a Repudiation series with similar names. Keep them distinct; confirm which one before naming a weapon or its skills.
 
@@ -52,6 +58,8 @@ Dark Opus has a Renunciation series and a Repudiation series with similar names.
 |---|---|
 | sacc | Sacrificial front unit, placed to die and pull a backline unit forward |
 | SK swap | Street King's Le Manteau du Roi, used to bring a backline unit to the front |
+
+Seen but unresolved, do not guess: 煌神杖, オメガ杖 (dark GW comp, 2026-11).
 
 ## Content creators
 

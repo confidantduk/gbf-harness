@@ -2,10 +2,25 @@
 
 A set of skills that help an LLM give accurate Granblue Fantasy (GBF) advice: team comps, weapon grids, damage math and lookups. It holds method and durable game rules. Fight facts, unit kits and anything a patch can change are read live from gbf.wiki, not stored here.
 
+## Start here
+
+You don't need to know how any of this works. Pick the row that fits:
+
+| Your app | Do this |
+|---|---|
+| Claude, or another app that loads skills or plugins | Install it (see Setup), then say **"set up my GBF project"**. It asks five questions and writes your notes |
+| An app with projects but no skills | Make a project, paste `LITE.md` into its instructions, add your account block |
+| Just a chat box | Paste `LITE.md`, then your account block from `skills/gbf-setup/references/starter-block.md`. If the app can't open web pages, expect labelled guesses, and say the boss's level and when you die |
+
+Then ask things like "is my wind grid good?", "full auto team for <raid>", or "what should I farm next?".
+
+**Why a project?** Without one, the LLM forgets your grid in every new chat. With one, your settings and notes load each time.
+
 ## Skills
 
 | Skill | Does | Status |
 |---|---|---|
+| `gbf-setup` | Creates your project, instructions and account notes, with formats and filled examples | New in 1.6.1 |
 | `gbf-world` | How the game is structured: content families and versions, unit and summon rules, combat flow, omen counting, full auto | Stable |
 | `gbf-wiki-nav` | How to find and verify a fact: exact page titles, name mapping (EN / JP / shorthand), page anatomy, freshness, fallbacks when a fetch is blocked | Stable |
 | `gbf-team-builder` | Procedure for comps, backlines, classes and summons | Stable |
@@ -33,9 +48,10 @@ Core names capabilities ("a logged-in browser"), never products. If a capability
    /plugin install gbf-harness@gbf-harness
    ```
    In the Claude app, download the latest `.plugin` file from Releases and open it in Claude. On another LLM, load each skill's `SKILL.md` (and the `references/` files it names) as instructions or knowledge files; the skills name capabilities, not one product's tools.
-2. Copy `PROFILE-TEMPLATE.md` into wherever your LLM keeps persistent notes and fill it in. Every setting has a neutral default, so a blank profile still works.
+2. Say "set up my GBF project", or do it by hand from `PROFILE-TEMPLATE.md`. Every setting has a neutral default, so a blank profile still works.
 3. Read `ADAPTERS.md` and note which capabilities your setup has.
-4. Optional: keep account notes per element (grids, constraints), raid notes per fight (from `gbf-wiki-nav` `references/dossier-template.md`) and kit cards for built units (`references/kit-card-template.md`).
+4. Small context? Load only `gbf-team-builder` and `gbf-wiki-nav` for team questions, or `gbf-grid-builder` and `gbf-calc` for grid questions, and open a reference file only when the skill names it. Keep each of your own notes under about 6,000 characters.
+5. Optional: keep account notes per element (grids, constraints), raid notes per fight (from `gbf-wiki-nav` `references/dossier-template.md`) and kit cards for built units (`references/kit-card-template.md`).
 
 With no roster or account notes loaded, the builders recommend from everything in the game and say so.
 
@@ -45,14 +61,16 @@ With no roster or account notes loaded, the builders recommend from everything i
 - **Full auto rules.** The source page was last edited in 2024-01, so newer classes are undocumented. The skills flag this instead of assuming.
 - **Confidence tags.** Rules are tagged verified, community or inference, with a source and date. Treat community and inference lines as leads.
 - **Calibration provenance.** The `gbf_calc.py` test fixtures and the calibration notes in `caps.md` come from one account's decks. They test the formula, not a typical grid; a second account's captures are the open check.
-- **Tested on one LLM.** Built and battle-tested on Claude, including a run with only web fetch and search. Loading and triggering on other models is untested; reports welcome.
+- **No scripts, no exact damage.** Without code execution the calc gives hand-worked ratios between options, not absolute figures.
+- **Tested on one LLM.** Built and battle-tested on Claude, including a run with only web fetch and search. `gbf-setup` and `LITE.md` were tested with simulated beginners only, `LITE.md` on a small Claude model with no web access. Loading and triggering on other models is untested; reports welcome.
 - **Dates.** Cap tables and skill values carry the date they were read. Recheck anything older than your profile's `staleness_days`.
 
 ## Contributing
 
 - A capture from a second account that tests `k` is the most useful single contribution. `gbf-calc` `references/estimate-model.md` describes the check.
 - Before a rule enters Core, test it against six players: new, manual, whale, F2P, JP reader, and someone on a different LLM. If it would be wrong or unhelpful for any of them, it belongs in Profile or Adapters.
-- Game facts need a source and a date. Name mappings go in `gbf-wiki-nav` `references/aliases.md`, one row each.
+- Game facts need a source and a date. Name mappings go in `gbf-wiki-nav` `references/aliases.md`, one row each. If a core rule changes, check `LITE.md` still agrees.
+- Branch from the newest version here, not from an installed copy, so no fix is lost.
 - Every build bumps the version in `.claude-plugin/plugin.json` and adds a line to `CHANGELOG.md`.
 
 ## Forking

@@ -1,5 +1,22 @@
 # gbf-harness changelog
 
+## 1.6.2 (2026-12-22)
+Fixes from two simulated beginner runs (new player in a projects app; chat box with LITE.md only).
+- LITE.md: answers with a labelled guess first and lists pages to paste once, instead of withholding the answer. New Basics: party shape, class means the main character's job, explain game words. Full auto never presses green or purple skills. Omega raids aren't on the wiki's omen list, so no omen hunt there. Order of checks when a player keeps dying. Omega boss elements. Replies under about 150 words.
+- gbf-setup: asks its questions before writing files; if a player skips a file, its lines move into the project instructions so nothing points to a missing note.
+- gbf-grid-builder: levels, uncaps and skill levels are checked before caps and swaps.
+- Starter block: weapon skill levels, boss level and what goes wrong. README: what a chat box without web access can give you.
+
+## 1.6.1 (2026-12-22)
+- New skill gbf-setup: guided first run (five questions), project creation, project instructions, and formats with filled examples for account, grid, selectable-skill, source and log notes; a starter block for apps without projects. The builders offer it once when no profile exists, after answering. PROFILE-TEMPLATE.md now points to it.
+- New LITE.md: one page to paste into apps that can't load skills, or models with a small context. README gains Start here.
+- Restored fixes lost when two builds shared a version number. From one 1.4.0 build: gbf-wiki-nav references/upgrade-materials.md (uncap stars, stat checks, shopping list). From one 1.5.13 build: gbf-team-builder cooldown ledger, two-way seat rule and survival check; gbf-world combat.md Omen timing, in-game text beats the wiki.
+- ADAPTERS.md: declares script_execution, game_payload, project_instructions, past_session_search and research_agent, each with a fallback. gbf-calc: hand method without scripts, payload recipe (was only in private notes), scripts/gbf_har_turns.py. gbf-wiki-nav: one paste list when pages can't be opened; browser first for long pages.
+- gbf-capture: ships its page script (scripts/capture.js) with incomplete-scan checks, restores the player's filter, works without the extension's database, reads party decks. New references/ids.md.
+- gbf-roster: Befoulment types named, the ten unnamed Arcarum summons named (eight marked inferred), AX skills no longer listed as Befoulments; old state files are relabelled so this isn't reported as change.
+- gbf-world: Odious raid table (boss element, element to fight in, weapons to bring), Odious aura at every uncap, Additional Weapon slot series, champion-weapon class lock, dating stored notes, one turn of actions per omen. gbf-team-builder: bare name means raid, version as a pick-one, goal read from the request, farm cost. gbf-grid-builder: non-elemental foes. aliases.md: 7 rows. dossier-template.md: current best setup, locked choices, levers, state after entry.
+- gbf-session-retro: single inbox, unique IDs, build from the newest source and check the rule is in the build before calling it shipped.
+
 ## 1.6.0 (2026-12-22)
 - New skill gbf-capture (optional `game_capture` adapter): reads weapons, summons, characters and stashes from the logged-in game page via an LLM-driven browser, with in-game element filters, verified counts, and Exorcision from the list response. It states its requirements (opt-in, drivable logged-in browser, name source) and stops if any is missing. First run: a dark weapon sweep, 498 rows.
 - gbf-roster: dated capture docs supersede the roster for their element and kind; Exorcision is available via gbf-capture.

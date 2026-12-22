@@ -20,6 +20,12 @@
 
 (gbf.wiki/Weapon_Series, snapshot 2026-10-05. New series and awakenings arrive with new raids.)
 
+## Weapon slot rules
+
+- **Additional Weapon slots** (Party Set Extra) take listed series only: New World Foundation, Militis, Sephira, World, Draconic Provenance, Destroyer, and Bahamut, Ultima and Celestial at 5-star. They work only in Replicard Sandbox and certain raids. (gbf.wiki/Grid, page edited 2025-12-01, read 2026-12-22; the list may lag new series.) Check a weapon's series before placing it there. Never infer eligibility from level or from a past grid.
+- **Class champion weapons are locked to their own class** as a main hand (player-confirmed 2026-10-29). A matching weapon type is not enough.
+- One Celestial weapon per grid (player's raid notes, 2026-12-07; read the weapon page).
+
 ## Reading a weapon skill name
 
 Format: `<Prefix>'s <Family> <Numeral>`. The prefix tells you the column and element. The family tells you the effect. **The family name never tells you the column.**
@@ -84,7 +90,7 @@ Anything not in this table: read the weapon page before describing it. Many fami
 - **Omega (Magna):** amplify Omega weapon skills.
 - **Providence:** large main auras, often a utility sub aura. One copy per grid. Beelzebub, Yatima, Triple Zero, Versusia, Orologia and The Supreme Conqueror cannot be support or friend summons. Bahamut and Lucifer can (verified in game, 2026-10-05). Belial: sources conflict, confirm before relying. A Providence summon in a sub-aura slot throws away its main value.
 - **Six Dragons:** sub auras that amplify Normal weapon skills of their element (e.g. Wilnas 4* sub aura 40% to Fire's/Hellfire's/Inferno's skills).
-- **Odious:** main or friend only, no sub aura. Boost Taboo skills; 4* gives 100% base, +2.5% per Exorcision level, max 150% at Exorcision 20 total across same-element Odious weapons.
+- **Odious:** main or friend only, no sub aura. Boost Taboo skills: a base plus a bonus per Exorcision level, summed over equipped same-element Odious weapons, maxed at 20 levels. 0* 40% + 1% per level (max 60%); 3* 80% + 2% (120%); 4* 100% + 2.5% (150%); 5* 120% + 3% (180%). (gbf.wiki/Nihuyvintae, page edited 2026-11-30, read 2026-12-22; other Odious summons assumed to match, check their page.) 5* is not released for every element: check the page.
 - **Arcarum / Evokers:** scoped to Arcarum content unless the summon page says otherwise.
 
 ## MC classes
