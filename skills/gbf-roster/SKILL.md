@@ -7,6 +7,8 @@ description: "Import a Granblue Fantasy (GBF) 'GBF Roster' Chrome extension expo
 
 Optional adapter: only for players who use the GBF Roster browser extension. Every other skill works without it; with no roster loaded, ask the player what they own.
 
+**Needs `script_execution`.** Without it, don't read the JSON by eye. Ask the player to list the units, weapons and summons that matter for the question (name, level, uncap), or use `gbf-setup` to write a short holdings note.
+
 Turns two extension exports into the player's roster. Never load the JSON into context; always run the script.
 
 ## Capture docs
@@ -20,7 +22,7 @@ A dated `gbf_capture_<element>_<kind>_<date>.md` from `gbf-capture` is newer tha
 
 ## How the extension captures data
 
-It records items as the game loads them in the browser, into a cache. An export holds only what is in that cache, so a tab the player did not open is missing. Ask the player to open and page through every inventory tab before exporting, and to Sync the DB tables if they are older than about a month.
+It records items as the game loads them in the browser, into a cache. An export holds only what is in that cache, so a tab the player did not open is missing. Weapons in stashes are missing too unless each stash was opened, so an item absent from the roster is not proof the player doesn't own it. Ask the player to open and page through every inventory tab (and stash) before exporting, and to Sync the DB tables if they are older than about a month.
 
 ## Procedure
 
@@ -30,7 +32,8 @@ It records items as the game loads them in the browser, into a cache. An export 
 3. **Each import replaces the roster.** The previous state is used only to diff and to guard.
 4. **Drop guard.** If any kind/element count falls more than 10% vs the previous roster, the script writes nothing and lists the items that would be removed. Show the player that list and ask: missed tab (re-export after opening it) or real (sold/fused, re-run with `--accept-drops`). Never pass `--accept-drops` without the player's answer.
 5. Report to the player only: drops, Added, Removed, Changed (level, uncap, SL, awakening, ring, Odious). No full roster dumps.
-6. Save `roster_state.json` and the regenerated `gbf_roster_<element>.md` files back to the player profile.
+6. Save `roster_state.json` and the regenerated `gbf_roster_<element>.md` files back to the player profile. No persistent notes: hand the files to the player and say to attach them next time.
+7. In later sessions read only the `gbf_roster_<element>.md` for the element in play. Never read `roster_state.json` into context; the next import needs it as a file.
 
 ## Rules
 
@@ -38,7 +41,7 @@ It records items as the game loads them in the browser, into a cache. An export 
 - **Copies matter.** Every copy is its own row, and each element file has a "Weapon copies" table (count, uncap and SL per copy) for stacking questions. Stacking caps are looked up live, not stored here.
 - **Phantom records are skipped.** A record whose instance_id equals its master_id is not an owned copy (captured from a non-inventory screen) and is dropped automatically.
 - **Volatile fields are not changes.** `is_used` (In Party / In Grid / Equipped) reflects what was loaded at export time. It is stored, never reported as a change, and must be confirmed in game before a grid recommendation.
-- **No guessing.** Unresolved names show as `[?] master_id N` (DB too old: Sync and re-export the DB). Raw evolution below 3 shows as "unclear". Befoulment type is unmapped. Never treat `depth`/Permeation as Exorcision.
+- **No guessing.** Unresolved names show as `[?] master_id N` (DB too old: Sync and re-export the DB). Raw evolution below 3 shows as "unclear". The ten Arcarum summons the wiki database lacks are named from their ids; eight are marked "inferred from id". Befoulment types come from a fixed id table and unknown ids stay raw (`gbf-capture` references/ids.md). Never treat `depth`/Permeation as Exorcision.
 - Generated markdown is never hand-edited; change data by importing again.
 
 ## Field mapping (extension format as of 2026-10)
@@ -50,5 +53,5 @@ It records items as the game loads them in the browser, into a cache. An export 
 | is_used | In Party (characters), In Grid (weapons, unreliable), Equipped (summons) |
 | has_npcaugment | Ring equipped |
 | arousal_* | Weapon Awakening form and level |
-| is_odiant, augment[] | Odious weapon and Befoulment value. `depth` = **Permeation** (confirmed 2026-10-08: export depth 4 / -9.6% matched in-game "Prm 4 / -9.6%"). skill_id to BF type mapping still unconfirmed. **Exorcision level is not in the export**; never derive it from depth. Get it from `gbf-capture` (list response `param.odiant`) or ask |
+| is_odiant, augment[] | Odious weapon and Befoulment value. `depth` = **Permeation** (confirmed 2026-10-08: export depth 4 / -9.6% matched in-game "Prm 4 / -9.6%"). `skill_id` gives the Befoulment type (mapped 2026-12-07). On non-Odious weapons `augment[]` holds AX skills and is ignored. **Exorcision level is not in the export**; never derive it from depth. Get it from `gbf-capture` (list response `param.odiant`) or ask |
 | skill_level "SP" | Valid for some weapon types |

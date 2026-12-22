@@ -33,7 +33,9 @@ Tested 2026-10-05. Section names can change; if one is missing, ask the fetch fo
 - Unlock Requirements (players, rank, host cost, elixirs). Use this to confirm which version you are on.
 - Raid Battles: boss HP and level, HP% triggers, omens and exact cancel conditions, special attacks, drop table, blue chest condition, conditional chest
 - Resources and references
+- Loot tables list chest selection chance, not quantity per run
 - Subpages /Guide and /Grids may or may not exist
+- Replicard Sandbox zone pages list boss drop tables, not node numbers; use a JP sandbox guide or the in-game map for nodes
 
 ## General mechanics pages
 - Battle_System_2.0: omens, cancelling special attacks, effects that prevent special attacks, Fated Chain

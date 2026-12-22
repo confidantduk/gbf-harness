@@ -7,6 +7,12 @@ description: "Granblue Fantasy (GBF) damage calculation: turning a grid, summons
 
 The pipeline below is the durable part. Values that patches can change (caps, skill tables) live in `references/` with dates. Do the arithmetic with `scripts/gbf_calc.py` rather than in your head: multi-term products are exactly where mental math goes wrong.
 
+**No `script_execution`?** Still answer, by hand, with these limits:
+- Compute column totals and the ratio between two options, not absolute damage. Shared terms cancel, so a swap reads as `new columns / old columns`. Write every factor on its own line.
+- Check the cap before trusting that ratio: if the current hit is already past the soft cap start in `references/caps.md`, say more ATK adds little and stop there.
+- Round to whole percent, label the result "hand-calculated, unchecked", and give the player the party-screen number to compare before and after the swap: that is the game doing the calculation.
+- Worked example: Normal skills 45% with two 120% auras = 1 + 0.45 x 3.4 = 2.53. Swap in a weapon adding 15%: 1 + 0.60 x 3.4 = 3.04. Ratio 3.04 / 2.53 = about +20%, only while under the cap.
+
 **Status.** The pipeline, caps and column rules below are sourced from gbf.wiki. The party-screen estimate model (`references/estimate-model.md`) reproduces the game's own figure within 1% on the full endgame decks on file (v1.5.12), with every term traced to a gbf.wiki page. Its constant `k`, the crew term and the class N.A. amplify have only been checked on one account, and row V classes are unverified: say so when an absolute figure rests on them.
 
 ## The pipeline (run in this order)
@@ -39,7 +45,7 @@ The pipeline below is the durable part. Values that patches can change (caps, sk
 
 ## Ground truth first
 
-The estimate can be computed from grid details alone: param ATK, the grid screen's totals, summon auras, sub auras, class and crew (`gbf_calc.py estimate`). If the player can give the party screen's deck payload, use it as the check: read param ATK and column totals from it, and compare your estimate with the server's `assumed_advantage_damage` / `assumed_normal_damage` before reporting anything. Model, payload map, icon map and calibration test rules: `references/estimate-model.md`. The capture is a manual copy of the party screen's deck response from the browser's developer tools; the setup's adapter notes hold the recipe. With no capture, compute from grid details and say the result is unchecked.
+The estimate can be computed from grid details alone: param ATK, the grid screen's totals, summon auras, sub auras, class and crew (`gbf_calc.py estimate`). If the player can give the party screen's deck payload, use it as the check: read param ATK and column totals from it, and compare your estimate with the server's `assumed_advantage_damage` / `assumed_normal_damage` before reporting anything. Model, payload map, icon map and calibration test rules: `references/estimate-model.md`. How to get it (`game_payload` capability): `references/estimate-model.md`, Getting the payload. With no capture, compute from grid details and say the result is unchecked.
 
 Against a default enemy (Trial Battles' Extreme Lignoid+), an unbuffed non-crit normal hit equals the party screen estimate within random variance; support summon ATK does not add (confirmed 2026-10-20). The estimate is itself soft-capped, and counts a class support skill's DMG cap at its maximum but not its ATK (e.g. Wizard Origin crests), so read the class page before using it as a battle prediction. Crew skills (e.g. elemental ATK) and class are player inputs. Ask for them; never assume another player's.
 
@@ -67,6 +73,7 @@ Against a default enemy (Trial Battles' Extreme Lignoid+), an unbuffed non-crit 
 |---|---|
 | `references/caps.md` | Soft cap tiers, hard cap by content, cap-up limits, penetration, supplemental buckets |
 | `references/estimate-model.md` | Party screen estimate formula, deck payload fields and icon map, checking a calc against the server estimate, designing calibration captures |
+| `scripts/gbf_har_turns.py` | Turning a battle HAR into a short per-turn summary (omens, cancels, damage taken, deaths) for raid diagnosis |
 | `references/battle-log.md` | Reading battle responses from a HAR, what they expose, and how to design a battle calibration capture (Trial Battles, Extreme Lignoid+) |
 | `references/columns.md` | Weapon skill values by level, Enmity and Stamina curves, modifier placement for class skills and specific effects |
 

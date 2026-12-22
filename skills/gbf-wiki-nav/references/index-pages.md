@@ -27,6 +27,8 @@ All fetched successfully on 2026-10-05. Base URL https://gbf.wiki/
 | Elements | Element cycle and multipliers |
 | Status_Effects | Buff and debuff definitions |
 | News_2026 | Translated news for the year |
+| Grid | Grid slots, including which series fit Additional Weapon slots |
+| Granblue_Fantasy_Wiki:Copyrights | Content license (site policy pages use this prefix) |
 | Basic_Grids, Advanced_Grids | Community grid guidance (community tier) |
 
 Known 404: Upcoming_Content, Quests, Free_Quests, News.

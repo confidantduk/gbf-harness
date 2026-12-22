@@ -65,16 +65,18 @@ Details of all of these: `references/combat.md`.
 
 ## Odious system
 
-Six Odious raids, 6* Impossible, V2. Element labels below are as listed on gbf.wiki/Odious_Raids. **That label can be the element of the raid's weapons and summon rather than the element you fight with.** Confirm on the raid page which element the boss takes full damage from before building.
+Six Odious raids, 6* Impossible, V2. The element on gbf.wiki/Odious_Raids is the **boss's element, and the element of the weapons and summon it drops**. You fight it in the element that beats it, so the weapons a raid drops are for a different raid.
 
-| Listed element | Raid |
-|---|---|
-| Fire | Prosperity Verboten: Belmervolk |
-| Water | Mortality Verboten: Nihuyvintae |
-| Earth | Desire Verboten: Narophirmidas |
-| Wind | Liberation Verboten: Macutanmacar |
-| Light | Knowledge Verboten: Papahlukruva |
-| Dark | Sanctity Verboten: Zamalvoch |
+| Raid | Boss, weapon and summon element | Fight it in | Weapons to bring |
+|---|---|---|---|
+| Prosperity Verboten: Belmervolk | Fire | Water | Mortality Verboten |
+| Mortality Verboten: Nihuyvintae | Water | Earth | Desire Verboten |
+| Desire Verboten: Narophirmidas | Earth | Wind | Liberation Verboten |
+| Liberation Verboten: Macutanmacar | Wind | Fire | Prosperity Verboten |
+| Knowledge Verboten: Papahlukruva | Light | Dark | Sanctity Verboten |
+| Sanctity Verboten: Zamalvoch | Dark | Light | Knowledge Verboten |
+
+Confidence: Nihuyvintae and Zamalvoch rows read from raid pages (2026-10-06, 2026-11-18). Belmervolk, Narophirmidas and Papahlukruva rows are player-reported. The Macutanmacar row follows the pattern (inference). Read the raid page's "reduced damage from elements other than" line before building.
 
 **The 90% rule.** Each Odious raid cuts damage from every element except one by 90%. The page states which, verbatim: Nihuyvintae (Hard), a water raid, reads "Enemies take 90% reduced damage from elements other than Earth", and its battle-wide aura boosts Earth allies using equipped Earth Odious weapons. So the allowed element is the one that beats the boss, and the matching Odious weapons come from a different Odious raid (Earth Odious weapons drop from Desire Verboten). Read the line on each raid page rather than deriving it.
 
@@ -87,13 +89,13 @@ Six Odious raids, 6* Impossible, V2. Element labels below are as listed on gbf.w
   - **Befoulment (BF):** the random penalty skill itself: a type plus a % value, rolled when the weapon drops.
   - **Permeation (Prm):** how badly the copy was befouled from the start. Higher is worse. Fixed for life; Exorcision never changes it. The in-game weapon list overlay "Prm 4 / -9.6%" means Permeation 4 and the current Befoulment value, **not** Exorcision 4.
   - **Exorcision Lvl:** raised by spending Fellcores. Starts at 1, max 5 per weapon. Each level shrinks the Befoulment value by a random amount. This, never Permeation, is what Odious summon auras and Odious raid auras count ("per Exorcision lvl of equipped ... Odious weapons"). Read it on the weapon detail screen.
-  - BF types and lvl-1 ranges: ATK Lowered -6 to -16%; DEF Lowered -13 to -33%; Multiattack Rate Lowered -10 to -25%; C.A. DMG Lowered, Skill DMG Lowered and HP Lowered -22 to -50%; Turn DMG 6 to 16%; Debuff Success Rate Lowered -6 to -16%. HP Lowered and Turn DMG share one icon, so read the hover text. A value alone does not identify the type: ranges overlap once Exorcision shrinks them.
+  - BF types and lvl-1 ranges: ATK Lowered -6 to -16%; DEF Lowered -13 to -33%; Multiattack Rate Lowered -10 to -25%; C.A. DMG Lowered, Skill DMG Lowered and HP Lowered -22 to -50%; Turn DMG 6 to 16%; Debuff Success Rate Lowered -6 to -16%. HP Lowered and Turn DMG share one icon, so read the hover text. A value alone does not identify the type: ranges overlap once Exorcision shrinks them. In game data the type has an id: 2873 ATK, 2874 Skill DMG, 2875 C.A. DMG, 2877 Multiattack, 2878 Debuff Success, 2879 HP, 2880 DEF, 2881 Turn DMG (one account's payload icon names, 2026-12-07).
 - Every Odious weapon carries one random Befoulment. Exorcision shrinks it and also scales the Odious summon aura. Inheritance does not carry the source weapon's Befoulment, which makes inheritance the reroll route. Same-type Befoulments stack, so spread types across weapons. For a C.A. setup, C.A. DMG Lowered is the worst type and HP Lowered the mildest.
 - A battle-wide aura scales on Exorcision level of equipped same-element Odious weapons. Check Exorcision (weapon detail screen, 1 to 5 each) before diagnosing survivability. Permeation does not count.
 - Each raid has a conditional chest with its own condition. Read the raid page.
 
 ## Event and rotating content
 
-Unite and Fight (Guild Wars) runs roughly every 2 to 3 months against a rotating element. Rise of the Beasts, Dread Barrage and story events are also scheduled. Never answer "when" or "what element" from memory. Look it up.
+Unite and Fight (Guild Wars) runs roughly every 2 to 3 months against a rotating element. Rise of the Beasts, Dread Barrage and story events are also scheduled. Never answer "when" or "what element" from memory or from the element rotation. Open the live event page. Guides reuse page addresses between events, so confirm the boss name and event date on the page before using its HP or mechanics.
 
 Arcarum (classic) is a solo TP dungeon. Replicard Sandbox is its successor. Evokers come from fully forging Arcarum summons.

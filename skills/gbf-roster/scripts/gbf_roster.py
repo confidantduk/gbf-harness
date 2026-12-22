@@ -21,13 +21,41 @@ Rules:
   - Copies: each owned copy is its own row; a per-weapon copies table is rendered for stacking.
   - No guessing: unmapped fields stay raw and are labelled as such.
 """
-import argparse, html, json, os, sys
+import argparse, html, json, os, re, sys
 from datetime import date
 
 KINDS = ("characters", "weapons", "summons")
 ELEMENTS = ("fire", "water", "earth", "wind", "light", "dark")
 COVERAGE_WARN = 0.9
 TRACKED = ("name", "element", "level", "uncap", "awakening", "ring", "skill_level", "odious", "befoulment")
+
+# Ids without names in the export. Sources and confidence: gbf-capture references/ids.md
+BEFOULMENT = {"2873": "ATK down", "2874": "skill DMG down", "2875": "C.A. DMG down", "2877": "multiattack down",
+              "2878": "debuff success down", "2879": "HP down", "2880": "DEF down", "2881": "turn DMG"}
+ARCARUM = {"2040313000": ("Justice", "water"), "2040314000": ("The Hanged Man", "earth"), "2040315000": ("Death", "dark"),
+           "2040316000": ("Temperance", "wind"), "2040317000": ("The Devil", "fire"), "2040318000": ("The Tower", "earth"),
+           "2040319000": ("The Star", "light"), "2040320000": ("The Moon", "water"), "2040321000": ("The Sun", "fire"),
+           "2040322000": ("Judgement", "wind")}
+ARCARUM_CONFIRMED = {"2040315000", "2040320000"}
+
+
+def arcarum_name(mid):
+    return ARCARUM[mid][0] + ("" if mid in ARCARUM_CONFIRMED else " (inferred from id)")
+
+
+def befoulment_label(value, skill_id, depth):
+    kind = BEFOULMENT.get(str(skill_id), f"unknown type, skill_id {skill_id}")
+    return f"{value} {kind} (Prm {depth})"
+
+
+def upgrade_old(rec):
+    """Rewrite labels stored by versions before 1.6.1, so relabelling is not reported as a change."""
+    if rec["kind"] == "weapons" and "type unmapped" in (rec.get("befoulment") or ""):
+        parts = re.findall(r"(\S+) \(skill_id (\w+), permeation (\w+), type unmapped\)", rec["befoulment"])
+        rec["befoulment"] = "; ".join(befoulment_label(*p) for p in parts) if rec.get("odious") else ""
+    if rec["kind"] == "summons" and rec["name"].startswith("[?]") and rec["master_id"] in ARCARUM:
+        rec["name"], rec["element"] = arcarum_name(rec["master_id"]), ARCARUM[rec["master_id"]][1]
+    return rec
 
 
 def load_db(path):
@@ -70,6 +98,8 @@ def norm(kind, r, db):
     el = (r.get("element") or "").lower()
     if el not in ELEMENTS:
         el = (dbrow.get("element") or "unknown").lower()
+    if not dbrow and kind == "summons" and mid in ARCARUM:
+        name, el = arcarum_name(mid), ARCARUM[mid][1]
     level = int(r.get("level") or 0)
     evo = r.get("evolution")
     max_evo = r.get("max_evo")
@@ -86,9 +116,9 @@ def norm(kind, r, db):
         rec["awakening"] = (f"{r.get('arousal_form_name')} Lvl {r.get('arousal_level')}/{r.get('arousal_max_level')}"
                             if r.get("arousal_unlocked") else "")
         rec["odious"] = bool(r.get("is_odiant"))
-        aug = r.get("augment") or []
-        rec["befoulment"] = "; ".join(
-            f"{a.get('show_value')} (skill_id {a.get('skill_id')}, permeation {a.get('depth')}, type unmapped)" for a in aug)
+        # augment[] also holds AX skills on other weapons; it is a Befoulment only on Odious weapons
+        aug = (r.get("augment") or []) if rec["odious"] else []
+        rec["befoulment"] = "; ".join(befoulment_label(a.get("show_value"), a.get("skill_id"), a.get("depth")) for a in aug)
     if kind == "summons":
         rec["mypage_flag"] = bool(r.get("is_mypage"))
     return str(r["instance_id"]), rec
@@ -126,7 +156,7 @@ def merge(args):
     db = load_db(args.db)
     stamp, items = build(args, db)
     prev = json.load(open(args.state)) if os.path.exists(args.state) else None
-    old = prev["items"] if prev else {}
+    old = {k: upgrade_old(r) for k, r in prev["items"].items()} if prev else {}
     prev_counts = counts_of(old) if prev else {}
     if args.baseline:
         for kind, els in json.load(open(args.baseline)).items():

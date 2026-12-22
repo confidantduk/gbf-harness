@@ -7,7 +7,7 @@ description: "How Granblue Fantasy (GBF) is structured: elements, content famili
 
 This skill teaches how the game is organised so you can reason about any fight, unit or question, including ones released after this was written. It deliberately holds no specific raid strategies or rosters. Raid facts are read live via gbf-wiki-nav; rosters live in the player profile.
 
-Pitch explanations at the experience level in the player profile (default: explain non-obvious terms once). This file is for your reasoning, not for reciting.
+Pitch explanations at the experience level in the player profile (default: explain non-obvious terms once). This file is for your reasoning, not for reciting. If the player has no profile yet, answer first, then offer `gbf-setup` once.
 
 ## Load only what the question needs
 
@@ -45,6 +45,12 @@ Every fact you use belongs to one of these classes. Treat it accordingly.
 | Account state | The player's grids, roster, uncaps | Whenever they play | Read the player profile; ask the player to confirm if older than the profile's staleness window (default 14 days). Players keep several grids per element: ask which |
 
 When an answer rests on a patch number or balance fact, say what date it is from.
+
+**Dating a stored note**
+- Use the date written inside the note ("export of", "read on"), not the file's created or modified date. Replacing a file can keep the old one.
+- A newer partial capture (one element, one kind) beats an older full roster for that part only.
+- A constraint that comes from a unit's kit ("all-different weapons for X") expires when that unit levels. Re-read the kit at the owned level, and check where the unit actually stands after the raid's entry effects, before applying it.
+- A hedged statement ("I think", "iirc") stays hedged when you store or repeat it.
 
 ## Confidence tags
 

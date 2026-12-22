@@ -29,7 +29,7 @@
 Omen content (Revans, Hexa, Super Ultimate, Odious, Mastery Trials, Dark Rapture Zero and similar) is won on tempo. Before claiming a comp can cancel an omen, count the actions it actually produces inside the window.
 
 How to count:
-- In V2, omens appear at end of turn, one at most per turn. Cancel conditions accumulate until the boss acts. With CT2 that is usually 1 to 2 turns. Count across the whole window.
+- In V2, omens appear at end of turn, one at most per turn, and fire on the boss's next action. Plan for **one turn of actions per omen**. Count two turns only when the raid page or a battle log shows that fight gives them. HP-trigger chains can ready one omen per turn back to back, so spread resources across consecutive omen turns.
 - Read the exact cancel wording. "Deal 20m damage", "hit 40 times with normal attacks" and "deal 3m or more skill damage in one hit 6 times" need completely different comps.
 - **Multiple conditions (AND vs OR):**
   - Conditions listed on **separate lines** under one CANCEL header: treat as **AND**, all must be met in the window. Tag: community (player experience, 2026-10-06). gbf.wiki/Omen (2026-08-13) does not state the rule; the header always says "the following condition" (singular) as template boilerplate, so do not read meaning into it.
@@ -44,6 +44,13 @@ How to count:
 - If the comp cannot meet a mandatory cancel with realistic action economy, say so and change the comp. Do not ship it with a caveat.
 
 If the player profile has an action taxonomy (which actions count toward which cancel type), use it and flag any action marked unconfirmed rather than crediting it.
+
+## Omen timing
+
+- Diamond (N) specials ready when the boss's charge diamonds fill; the omen shows as readied and fires on the boss's next action. A 2026-11-18 battle log showed one turn of warning (readied end of turn 2, fired turn 3). (battle log, one fight)
+- HP-trigger specials fire on crossing the threshold, which in co-op the other players control.
+- Unless the diamond count and fill rate are read (raid page, or a battle log from a full-HP start), the turn an omen appears is unknown. Plan cancels as a held reserve, not on fixed turns, and say which omens go uncovered while the reserve is on cooldown. Full auto cannot hold a reserve: it spends every skill as it comes up.
+- Where the wiki and the in-game text disagree on a threshold or cancel number, the in-game text (omen popup, passive text, or battle log `special_skill_indicate`) wins. Example: a raid page said 71 normal attack hits, the in-game passive said 81 (2026-11-18).
 
 ## Guard (V2)
 

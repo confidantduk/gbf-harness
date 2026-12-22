@@ -10,7 +10,7 @@ First mapped 2026-10-19/20 from three captures: a buffed raid fight and two sing
 4. Network panel: export HAR.
 5. Separately copy the party screen deck payload for the exact same deck. A HAR started at the quest screen does not contain it.
 
-The HAR file arrives as an upload. Read it with a script, never into context. Before reading, check it for cookies and auth headers. Request URLs carry `uid`, `token` and `sid` query parameters, so never echo URLs. Skip the game's start page document, which holds a session state.
+The HAR file arrives as an upload. Read it with a script, never into context. For raid diagnosis (what readied when, which cancels landed, who died to what) run `python3 -I scripts/gbf_har_turns.py run1.har`; a log from a full-HP start also shows how fast the boss's charge diamonds fill. Without `script_execution`, ask the player for screenshots of each omen popup and the turn number instead. Before reading, check it for cookies and auth headers. Request URLs carry `uid`, `token` and `sid` query parameters, so never echo URLs. Skip the game's start page document, which holds a session state.
 
 ## Where damage lives
 
