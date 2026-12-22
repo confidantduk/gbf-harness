@@ -9,6 +9,10 @@ Optional adapter: only for players who use the GBF Roster browser extension. Eve
 
 Turns two extension exports into the player's roster. Never load the JSON into context; always run the script.
 
+## Capture docs
+
+A dated `gbf_capture_<element>_<kind>_<date>.md` from `gbf-capture` is newer than the roster for that element and kind. Read it first, and fold it in at the next full import.
+
 ## Inputs
 
 - `gbf_roster_<date>.json`: the player's inventory (instance_id, master_id, level, evolution, flags). No names.
@@ -46,5 +50,5 @@ It records items as the game loads them in the browser, into a cache. An export 
 | is_used | In Party (characters), In Grid (weapons, unreliable), Equipped (summons) |
 | has_npcaugment | Ring equipped |
 | arousal_* | Weapon Awakening form and level |
-| is_odiant, augment[] | Odious weapon and Befoulment value. `depth` = **Permeation** (confirmed 2026-10-08: export depth 4 / -9.6% matched in-game "Prm 4 / -9.6%"). skill_id to BF type mapping still unconfirmed. **Exorcision level is not in the export**; ask, never derive it from depth |
+| is_odiant, augment[] | Odious weapon and Befoulment value. `depth` = **Permeation** (confirmed 2026-10-08: export depth 4 / -9.6% matched in-game "Prm 4 / -9.6%"). skill_id to BF type mapping still unconfirmed. **Exorcision level is not in the export**; never derive it from depth. Get it from `gbf-capture` (list response `param.odiant`) or ask |
 | skill_level "SP" | Valid for some weapon types |

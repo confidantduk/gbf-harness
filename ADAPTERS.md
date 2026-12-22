@@ -10,6 +10,7 @@ The skills name capabilities, not products. This file lists each capability, wha
 | `roster_import` | Owned units, weapons and summons | The LLM asks what you own, or recommends from everything and says so |
 | `persistent_notes` | Account notes, raid notes, kit cards | Each session starts cold; expect more lookups and questions |
 | `friction_log` | Recording misses for `gbf-session-retro` | The retro posts its rows (ID, item, layer, fix, evidence) in the reply and writes no file |
+| `game_capture` | Reading inventory, stashes and Exorcision straight from the logged-in game page (`gbf-capture`) | Use `roster_import`, or ask; Exorcision is read off the weapon detail screen |
 | `skill_delivery` | Getting skill edits live | Edits are described, not applied |
 
 ## Example: one working setup
@@ -19,13 +20,14 @@ The skills name capabilities, not products. This file lists each capability, wha
 | `web_fetch` / `web_search` | The LLM client's built-in fetch and search |
 | `logged_in_browser` | A browser extension that lets the LLM drive the player's own browser |
 | `transcript_source` | The player pastes from a transcript extension on request |
+| `game_capture` | `gbf-capture` via a browser extension that drives the player's logged-in Chrome (opt-in, 2026-11-27) |
 | `roster_import` | "GBF Roster" browser extension export, read by the `gbf-roster` skill |
 | `persistent_notes` and `friction_log` | Project documents in the LLM client |
 | `skill_delivery` | This plugin, rebuilt and reinstalled per change |
 
 ## Account safety
 
-Game data is captured by hand. Nothing in this plugin automates, scripts or attaches to the game client, and an adapter should not either. Check the game's terms before using any tool that reads from the game page.
+By default game data is captured by hand. The one exception is the opt-in `gbf-capture` adapter: an LLM-driven browser pages read-only list screens and observes the game's responses. It never sends or edits requests, never fights, spends or trades, and stops at any captcha. Only enable it if you accept that risk after checking the game's terms; the core skills never require it.
 
 ## Writing an adapter
 

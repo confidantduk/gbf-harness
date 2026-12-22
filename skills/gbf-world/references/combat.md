@@ -61,6 +61,7 @@ Before claiming a skill, buff, refresh or Fated Chain is available by a given tu
 - **Charge cost:** add up all charge-bar spend across the window. Apply charge-gain modifiers from the grid or main weapon (some reduce gain) before counting turns.
 - **Cooldowns:** a skill used turn 1 with a 5T cooldown is next available turn 6. Cooldown reduction must come from a named, verified source.
 - **Durations vs phases:** check a buff still runs when the phase or omen it is for arrives. Second-based effects shift under full auto (see Durations).
+- **Once-per-battle and conditional skills:** a skill that fires once per battle, or only after a setup (stacks, a switch-in, the foe's charge diamonds full), is a bonus, not a plan pillar. It can carry a cancel only if its setup is walked turn by turn and lands inside that omen's window; otherwise plan the cancel without it.
 - **Refresh loops:** if a plan depends on refreshing a skill (e.g. via a summon call), confirm the refresher fires at the right turn under the chosen play style. Under full auto, see the summon rules below.
 
 If any step needs an assumption, tag it inference and give the in-game check.

@@ -13,6 +13,7 @@ A set of skills that help an LLM give accurate Granblue Fantasy (GBF) advice: te
 | `gbf-calc` | Damage pipeline, soft and hard caps, supplemental, plus a helper script that reproduces the party-screen estimate | Stable. Estimate constant checked on one account (see Known limits) |
 | `gbf-session-retro` | Logs friction at the end of a session and routes each fix to the right layer | Stable |
 | `gbf-roster` | Imports a "GBF Roster" browser extension export as the player's roster | Optional adapter. Skip it if you don't use that extension |
+| `gbf-capture` | Reads inventory, stashes and Odious Exorcision straight from the logged-in game page via an LLM-driven browser | Optional, opt-in adapter. Needs a browser the LLM can drive in your logged-in session; see ADAPTERS.md |
 
 ## Three layers
 

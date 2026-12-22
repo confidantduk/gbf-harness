@@ -1,7 +1,14 @@
 # gbf-harness changelog
 
-## Repo (2026-11-22, no plugin change)
-- `.claude-plugin/marketplace.json` added so the repo installs with `/plugin marketplace add confidantduk/gbf-harness`; README Setup leads with it.
+## 1.6.0 (2026-12-22)
+- New skill gbf-capture (optional `game_capture` adapter): reads weapons, summons, characters and stashes from the logged-in game page via an LLM-driven browser, with in-game element filters, verified counts, and Exorcision from the list response. It states its requirements (opt-in, drivable logged-in browser, name source) and stops if any is missing. First run: a dark weapon sweep, 498 rows.
+- gbf-roster: dated capture docs supersede the roster for their element and kind; Exorcision is available via gbf-capture.
+- ADAPTERS.md: `game_capture` capability, and Account safety reworded for the opt-in exception. in-game-checks.md: Exorcision source.
+
+## 1.5.17 (2026-12-11)
+- gbf-world entities.md Archetype levers: new row for selectable weapon skills (Draconic Provenance Teluma slots, awakenings, Opus picks). Ask which pick is equipped and value both against the foe; a non-elemental foe changes which pick matters (Hexa retro).
+- gbf-team-builder step 7: C.A. cancels counted as demand per omen window against charge supply; uncovered windows are named as the gap.
+- gbf-world combat.md Sequencing: once-per-battle and conditional setup skills are bonuses unless their setup is walked into the window.
 
 ## 1.5.16 (2026-11-22)
 - gbf-world entities.md and gbf-wiki-nav in-game-checks.md: support summon HP settled. gbf.wiki/Party says equipped summons' ATK and HP apply to the party excluding support summons; its aura applies in full and stacks with the main aura.
