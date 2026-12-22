@@ -10,7 +10,7 @@ You don't need to know how any of this works. Pick the row that fits:
 |---|---|
 | Claude, or another app that loads skills or plugins | Install it (see Setup), then say **"set up my GBF project"**. It asks five questions and writes your notes |
 | An app with projects but no skills | Make a project, paste `LITE.md` into its instructions, add your account block |
-| Just a chat box | Paste `LITE.md`, then your account block from `skills/gbf-setup/references/starter-block.md` |
+| Just a chat box | Paste `LITE.md`, then your account block from `skills/gbf-setup/references/starter-block.md`. If the app can't open web pages, expect labelled guesses, and say the boss's level and when you die |
 
 Then ask things like "is my wind grid good?", "full auto team for <raid>", or "what should I farm next?".
 
@@ -62,7 +62,7 @@ With no roster or account notes loaded, the builders recommend from everything i
 - **Confidence tags.** Rules are tagged verified, community or inference, with a source and date. Treat community and inference lines as leads.
 - **Calibration provenance.** The `gbf_calc.py` test fixtures and the calibration notes in `caps.md` come from one account's decks. They test the formula, not a typical grid; a second account's captures are the open check.
 - **No scripts, no exact damage.** Without code execution the calc gives hand-worked ratios between options, not absolute figures.
-- **Tested on one LLM.** Built and battle-tested on Claude, including a run with only web fetch and search. Loading and triggering on other models is untested; reports welcome.
+- **Tested on one LLM.** Built and battle-tested on Claude, including a run with only web fetch and search. `gbf-setup` and `LITE.md` were tested with simulated beginners only, `LITE.md` on a small Claude model with no web access. Loading and triggering on other models is untested; reports welcome.
 - **Dates.** Cap tables and skill values carry the date they were read. Recheck anything older than your profile's `staleness_days`.
 
 ## Contributing

@@ -40,6 +40,8 @@ Answer what you can, skip the rest:
 5. What are you trying to do right now?
 ```
 
+Send this before writing any file, even when they said yes in the middle of another question. Drop the questions they already answered. If they skip it, write the files with `not set`.
+
 Don't ask about anything else in the settings table. Mention that it exists and that defaults are fine.
 
 ## Step 3: create the project (tiers B and C)
@@ -70,6 +72,8 @@ Fill these from the answers. Create only the "Start with" rows; offer others whe
 | `friction-log.md` | `references/sources-and-log.md` | No | They want the setup to improve over time |
 
 If you can't write files: give each as its own copyable block, file name on the line above, and say where to put it. Give at most 3 blocks in one message.
+
+**If adding files confuses them, or they skip one,** move those lines into the project instructions and give the whole block again. Instructions must never name a note that wasn't added.
 
 ## Step 5: prove it works
 

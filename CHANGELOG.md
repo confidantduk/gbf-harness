@@ -1,5 +1,12 @@
 # gbf-harness changelog
 
+## 1.6.2 (2026-12-22)
+Fixes from two simulated beginner runs (new player in a projects app; chat box with LITE.md only).
+- LITE.md: answers with a labelled guess first and lists pages to paste once, instead of withholding the answer. New Basics: party shape, class means the main character's job, explain game words. Full auto never presses green or purple skills. Omega raids aren't on the wiki's omen list, so no omen hunt there. Order of checks when a player keeps dying. Omega boss elements. Replies under about 150 words.
+- gbf-setup: asks its questions before writing files; if a player skips a file, its lines move into the project instructions so nothing points to a missing note.
+- gbf-grid-builder: levels, uncaps and skill levels are checked before caps and swaps.
+- Starter block: weapon skill levels, boss level and what goes wrong. README: what a chat box without web access can give you.
+
 ## 1.6.1 (2026-12-22)
 - New skill gbf-setup: guided first run (five questions), project creation, project instructions, and formats with filled examples for account, grid, selectable-skill, source and log notes; a starter block for apps without projects. The builders offer it once when no profile exists, after answering. PROFILE-TEMPLATE.md now points to it.
 - New LITE.md: one page to paste into apps that can't load skills, or models with a small context. README gains Start here.
