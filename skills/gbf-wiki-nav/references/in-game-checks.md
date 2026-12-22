@@ -10,7 +10,7 @@ When the web cannot settle a fact, ask the player for the specific check. One qu
 | Enmity / Stamina value at a given HP | Grid screen ATK display at that HP% |
 | Which grid they are actually running | Ask. Players often keep several per element and exports cannot show what is equipped |
 | Befoulment type on an Odious weapon | Hover the befoulment icon |
-| Exorcision level (1 to 5; counts for Odious auras) | Weapon detail screen. Not the "Prm N" overlay, which is Permeation and never changes |
+| Exorcision level (1 to 5; counts for Odious auras) | Weapon detail screen, or `gbf-capture` (list response `param.odiant.exorcision_level`). Not the "Prm N" overlay, which is Permeation and never changes |
 | Whether a summon can be set as support | Try to set it; restricted ones show "Can't be set as support/friend summons" |
 | Whether a full auto comp fires every skill | One full auto run, watching for skills that never fire |
 
