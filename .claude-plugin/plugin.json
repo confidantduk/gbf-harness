@@ -1,6 +1,6 @@
 {
   "name": "gbf-harness",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Granblue Fantasy endgame harness: game model, wiki lookup, damage calc, team and grid building, farm planning, roster import, guided project setup, session retro.",
   "license": "MIT",
   "keywords": [

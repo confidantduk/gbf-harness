@@ -73,6 +73,7 @@ With no roster or account notes loaded, the builders recommend from everything i
 - Before a rule enters Core, test it against six players: new, manual, whale, F2P, JP reader, and someone on a different LLM. If it would be wrong or unhelpful for any of them, it belongs in Profile or Adapters.
 - Game facts need a source and a date. Name mappings go in `gbf-wiki-nav` `references/aliases.md`, one row each. If a core rule changes, check `LITE.md` still agrees.
 - Branch from the newest version here, not from an installed copy, so no fix is lost.
+- No angle brackets in a skill's `name` or `description`: claude.ai rejects the whole plugin. Placeholders like `<element>` are fine in the body. `python3 scripts/check_plugin.py` checks this, and runs on every pull request.
 - Every build bumps the version in `.claude-plugin/plugin.json` and adds a line to `CHANGELOG.md`.
 
 ## Forking
