@@ -96,6 +96,6 @@ Confidence: Nihuyvintae and Zamalvoch rows read from raid pages (2026-10-06, 202
 
 ## Event and rotating content
 
-Unite and Fight (Guild Wars) runs roughly every 2 to 3 months against a rotating element. Rise of the Beasts, Dread Barrage and story events are also scheduled. Never answer "when" or "what element" from memory or from the element rotation. Open the live event page. Guides reuse page addresses between events, so confirm the boss name and event date on the page before using its HP or mechanics.
+Unite and Fight (Guild Wars) runs roughly every 2 to 3 months against a rotating element. Rise of the Beasts, Dread Barrage and story events are also scheduled. Never answer "when" or "what element" from memory or from the element rotation. Open the live event page. Guides reuse page addresses between events, so confirm the boss name and event date on the page before using its HP or mechanics. To prepare for one, use `gbf-farm-planner`.
 
 Arcarum (classic) is a solo TP dungeon. Replicard Sandbox is its successor. Evokers come from fully forging Arcarum summons.

@@ -41,6 +41,8 @@ Do not run mid-task, on one-line factual answers, or more than once per thread. 
    | How to look something up, source status, source routing | Core | `gbf-wiki-nav` |
    | A confirmed EN / JP / shorthand name mapping | Core | `gbf-wiki-nav` references/aliases.md (one row, with source and date) |
    | A step in building teams or grids | Core | `gbf-team-builder` / `gbf-grid-builder` |
+   | A step in planning what to farm | Core | `gbf-farm-planner` |
+   | A badge, Lapis Merit or sextant price, rate or stock rule | Core | `gbf-farm-planner` references/badges-and-lapis.md (with source and date) |
    | One player's setting, constraint, goal or style | Profile | The player's profile / account docs |
    | How a tool or product provides a capability | Adapter | The setup's adapter notes or sources doc |
 

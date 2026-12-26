@@ -1,5 +1,14 @@
 # gbf-harness changelog
 
+## 1.7.0 (2026-12-26)
+- New skill gbf-farm-planner: answers "what should I farm next?" with one ranked list. No element named: follows the next Guild War: Unite_and_Fight/Preparation with Advanced_Grids. Element named: follows gbf.wiki Advanced_Grids. Magna by default, Primal only when asked. Covers Eternals, Evokers, current events and time per day.
+- New references/badges-and-lapis.md: Valor Badge reserve (default 300), which shop stock resets and when (Sunlight Stone Pack is the one to buy every Unite and Fight), when to buy Lapis Merit, and Doppelworld Sextants planned on the average (about 90, one player's estimate) with the worst case (about 126, calculated). Every figure says how it was obtained.
+- Settings `badge_reserve` and `farm_time`; account notes gain a farming budget and a farm plan; the starter block gains Eternals, badges and minutes per day.
+- LITE.md: What to farm next. "Only what I own" now applies to teams and grids, not farming.
+- gbf-wiki-nav: gbf.wiki refuses plain fetch in some setups, so try once, then browser or paste list. Lapis Merit alias.
+- gbf-farm-planner also handles frozen elements, a grid that is already finished, owned but unlevelled characters, and class-locked main hands. gbf-session-retro: routing rows for it.
+- Tested on simulated players, including a frozen Guild War element, a badge item whose stock resets, Lapis Merit already held, sextants against a deadline and a finished grid, and run once on a real account. gbf.wiki was blocked in every run, so the route through its pages is untested.
+
 ## 1.6.2 (2026-12-22)
 Fixes from two simulated beginner runs (new player in a projects app; chat box with LITE.md only).
 - LITE.md: answers with a labelled guess first and lists pages to paste once, instead of withholding the answer. New Basics: party shape, class means the main character's job, explain game words. Full auto never presses green or purple skills. Omega raids aren't on the wiki's omen list, so no omen hunt there. Order of checks when a player keeps dying. Omega boss elements. Replies under about 150 words.

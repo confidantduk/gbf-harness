@@ -21,6 +21,8 @@ Procedure only. Mechanics live in `gbf-world`, math in `gbf-calc`, lookups in `g
 
 Current grid summary, binding constraint, ranked swaps with deltas, and the in-game check for any inference. Length follows the profile's `output` setting (default short): lead with the pick, give detail when asked.
 
+**"What should I farm?"** goes to `gbf-farm-planner`, which picks the target grid and ranks the gaps. Hand it the swaps this skill found that the player doesn't own yet.
+
 ## After the session
 
 If a mechanic was settled, name the `gbf-world` or `gbf-calc` file that should change. If something about the account changed, it goes to the player profile, never to a skill.
