@@ -1,0 +1,14 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_plugin.py
+      - run: python3 skills/gbf-calc/scripts/gbf_calc.py test
