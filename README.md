@@ -25,6 +25,7 @@ Then ask things like "is my wind grid good?", "full auto team for <raid>", or "w
 | `gbf-wiki-nav` | How to find and verify a fact: exact page titles, name mapping (EN / JP / shorthand), page anatomy, freshness, fallbacks when a fetch is blocked | Stable |
 | `gbf-team-builder` | Procedure for comps, backlines, classes and summons | Stable |
 | `gbf-grid-builder` | Procedure for building and comparing weapon grids | Stable |
+| `gbf-farm-planner` | Answers "what should I farm next?": compares your grid, characters and time with the next Guild War or one element's target grid, and ranks what to get. Covers Eternals, Evokers and Valor Badges | New in 1.7.0 |
 | `gbf-calc` | Damage pipeline, soft and hard caps, supplemental, plus a helper script that reproduces the party-screen estimate | Stable. Estimate constant checked on one account (see Known limits) |
 | `gbf-session-retro` | Logs friction at the end of a session and routes each fix to the right layer | Stable |
 | `gbf-roster` | Imports a "GBF Roster" browser extension export as the player's roster | Optional adapter. Skip it if you don't use that extension |
@@ -50,7 +51,7 @@ Core names capabilities ("a logged-in browser"), never products. If a capability
    In the Claude app, download the latest `.plugin` file from Releases and open it in Claude. On another LLM, load each skill's `SKILL.md` (and the `references/` files it names) as instructions or knowledge files; the skills name capabilities, not one product's tools.
 2. Say "set up my GBF project", or do it by hand from `PROFILE-TEMPLATE.md`. Every setting has a neutral default, so a blank profile still works.
 3. Read `ADAPTERS.md` and note which capabilities your setup has.
-4. Small context? Load only `gbf-team-builder` and `gbf-wiki-nav` for team questions, or `gbf-grid-builder` and `gbf-calc` for grid questions, and open a reference file only when the skill names it. Keep each of your own notes under about 6,000 characters.
+4. Small context? Load only `gbf-team-builder` and `gbf-wiki-nav` for team questions, or `gbf-grid-builder` and `gbf-calc` for grid questions, or `gbf-farm-planner` and `gbf-wiki-nav` for "what next?", and open a reference file only when the skill names it. Keep each of your own notes under about 6,000 characters.
 5. Optional: keep account notes per element (grids, constraints), raid notes per fight (from `gbf-wiki-nav` `references/dossier-template.md`) and kit cards for built units (`references/kit-card-template.md`).
 
 With no roster or account notes loaded, the builders recommend from everything in the game and say so.
@@ -63,6 +64,7 @@ With no roster or account notes loaded, the builders recommend from everything i
 - **Calibration provenance.** The `gbf_calc.py` test fixtures and the calibration notes in `caps.md` come from one account's decks. They test the formula, not a typical grid; a second account's captures are the open check.
 - **No scripts, no exact damage.** Without code execution the calc gives hand-worked ratios between options, not absolute figures.
 - **Tested on one LLM.** Built and battle-tested on Claude, including a run with only web fetch and search. `gbf-setup` and `LITE.md` were tested with simulated beginners only, `LITE.md` on a small Claude model with no web access. Loading and triggering on other models is untested; reports welcome.
+- **Farm planner figures.** Badge and Lapis Merit prices came from search excerpts of gbf.wiki, not a direct page read, and the sextant average is one player's estimate. `gbf-farm-planner` says to confirm them in game.
 - **Dates.** Cap tables and skill values carry the date they were read. Recheck anything older than your profile's `staleness_days`.
 
 ## Contributing

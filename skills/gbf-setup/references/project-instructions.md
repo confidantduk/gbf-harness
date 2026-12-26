@@ -82,6 +82,8 @@ Only write a row when it differs from the default.
 | `effort_mode` | thorough / balanced / lean | balanced |
 | `question_budget` | 0 to 3 questions before assuming | 1 |
 | `staleness_days` | days before account facts need reconfirming | 14 |
+| `badge_reserve` | Valor Badges to always keep | 300 |
+| `farm_time` | rough minutes per day | 30, stated as an assumption |
 | `backline` | deliberate (with your rules) / leftovers_ok | deliberate |
 | `support_summons` | rank_by_aura / call_for_critical_only / always_call | rank_by_aura |
 | `output` | format, length, punctuation rules | plain markdown, short |

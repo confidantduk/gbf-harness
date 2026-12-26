@@ -5,7 +5,7 @@
     {
       "name": "gbf-harness",
       "source": "./",
-      "description": "Granblue Fantasy skills for LLMs: game model, wiki lookup, damage calc, team and grid building"
+      "description": "Granblue Fantasy skills for LLMs: game model, wiki lookup, damage calc, team and grid building, farm planning"
     }
   ]
 }

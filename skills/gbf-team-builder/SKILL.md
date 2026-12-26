@@ -22,7 +22,7 @@ Procedure only. Fight facts are read live (`gbf-wiki-nav`), never stored. Holdin
 10. **Check class and summons.** Check the current class list live, and that the main hand is allowed for that class (specialty type and champion-weapon lock); check summon slot rules in `gbf-world` entities.md.
 11. **Full auto check.** For full auto comps, confirm each key skill actually fires under auto, and that no step needs a timed summon call (`gbf-world` combat.md, Full auto). Check each omen cancel and per-turn threshold against what auto actually fires on that turn. If the cancels cannot be met, model the uncancelled clock (stack or omen growth per turn) and plan a damage race to the next reset trigger. State which plan it is: cancel or race.
 12. **Grid.** Hand weapon questions to `gbf-grid-builder`; use `gbf-calc` only where output decides the pick.
-13. **Farm cost.** If the build needs gear the player must craft or farm, expand the recipe, find per-run yields (wiki loot tables give chest chance, not quantity), and give a rough run count with the recommendation. Label a count built on chest chance as a guess.
+13. **Farm cost.** If the build needs gear the player must craft or farm, expand the recipe, find per-run yields (wiki loot tables give chest chance, not quantity), and give a rough run count with the recommendation. Label a count built on chest chance as a guess. For a full plan across several items, use `gbf-farm-planner`.
 
 ## Output
 

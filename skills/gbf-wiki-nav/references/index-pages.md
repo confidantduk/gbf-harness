@@ -1,6 +1,6 @@
 # Useful gbf.wiki Index Pages
 
-All fetched successfully on 2026-10-05. Base URL https://gbf.wiki/
+Fetched successfully on 2026-10-05, except rows marked "not opened". Base URL https://gbf.wiki/
 
 | Page | Use |
 |---|---|
@@ -29,6 +29,8 @@ All fetched successfully on 2026-10-05. Base URL https://gbf.wiki/
 | News_2026 | Translated news for the year |
 | Grid | Grid slots, including which series fit Additional Weapon slots |
 | Granblue_Fantasy_Wiki:Copyrights | Content license (site policy pages use this prefix) |
-| Basic_Grids, Advanced_Grids | Community grid guidance (community tier) |
+| Basic_Grids, Advanced_Grids | Community grid guidance (community tier). Subpages per summon, e.g. Advanced_Grids/Tiamat (subpages found by search 2026-12-26, not opened) |
+| Unite_and_Fight | Guild War overview. The preparation page is linked from the site's left sidebar (player report, 2026-12-26; not opened) |
+| Valor_Badge, Lapis_Merit, Eternals_Transcendence, Replicard_Sandbox | Badge shop, transcendence costs, Sandbox drops (found by search 2026-12-26, not opened) |
 
 Known 404: Upcoming_Content, Quests, Free_Quests, News.

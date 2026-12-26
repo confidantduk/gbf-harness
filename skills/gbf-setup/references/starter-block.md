@@ -15,6 +15,8 @@ Built units: <names with level>
 Main character's classes: <the ones you use>
 Play style: <full auto / manual>
 Suggest: <only what I have / what I can farm / anything>
+Eternals and Evokers: <names and uncaps>
+Valor Badges / Lapis Merit: <numbers>. Minutes per day: <n>
 Current goal: <raid and boss level, and what goes wrong>
 
 HOW TO HELP ME

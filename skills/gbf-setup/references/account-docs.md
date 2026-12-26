@@ -14,6 +14,14 @@ Facts older than 14 days: confirm before building on them.
 - Manaturas or class items: <list> (<date>)
 - Crew skills active: <list> (<date>)
 
+## Farming budget
+- Valor Badges: <n>. Lapis Merit: <n>. Doppelworld Sextants: <n>. Gold Bricks: <n> (<date>)
+- Eternals: <name, uncap or transcendence stage> (<date>)
+- Evokers: <name, uncap or transcendence stage> (<date>)
+
+## Farm plan (from gbf-farm-planner)
+- <goal and date> | <item> | <have / need> | <from> | (<date>)
+
 ## Constraints
 - <rule> | because <reason> | (<date>)
 

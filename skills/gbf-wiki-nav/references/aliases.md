@@ -42,6 +42,7 @@ Eternals: EN names are the original-language numerals (Eahta, Anre); JP and many
 | Harp of Renunciation | 永遠拒絶の竪琴 | dopus | EN: player, 2026-10-10. JP unverified |
 | Dark Opus (weapon family) | | dopus | player, 2026-10-10 |
 | Zechariah | アバ琴 | | player image match, 2026-11-27 |
+| Lapis Merit | | Blue Merit | note.com tally (machine translated), 2026-12-26 |
 | Omega Rebirth weapons (Omega III) | | M3, Magna III | gbf.wiki series category, 2026-10-21 |
 
 Dark Opus has a Renunciation series and a Repudiation series with similar names. Keep them distinct; confirm which one before naming a weapon or its skills.

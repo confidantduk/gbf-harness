@@ -79,7 +79,7 @@ If you can't write files: give each as its own copyable block, file name on the 
 
 1. Read back what was saved (or have them open a new chat in the project and ask "what's my main element and grid?"). If it can't answer, fix that before anything else: usually the chat is outside the project or a file name doesn't match the instructions.
 2. Answer the goal from question 5 using the new notes.
-3. Leave them three things to try, using their own element and goal: "Is my <element> grid good?", "Team for <raid>, full auto", "What should I farm next for <element>?"
+3. Leave them three things to try, using their own element and goal: "Is my <element> grid good?", "Team for <raid>, full auto", "What should I farm next?" (that one is answered by `gbf-farm-planner`)
 
 ## Keeping it healthy
 
