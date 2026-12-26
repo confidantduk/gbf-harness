@@ -1,6 +1,6 @@
 # Useful gbf.wiki Index Pages
 
-Fetched successfully on 2026-10-05, except rows marked "not opened". Base URL https://gbf.wiki/
+Fetched successfully on 2026-10-05, except rows with their own note. Base URL https://gbf.wiki/
 
 | Page | Use |
 |---|---|
@@ -29,8 +29,9 @@ Fetched successfully on 2026-10-05, except rows marked "not opened". Base URL ht
 | News_2026 | Translated news for the year |
 | Grid | Grid slots, including which series fit Additional Weapon slots |
 | Granblue_Fantasy_Wiki:Copyrights | Content license (site policy pages use this prefix) |
-| Basic_Grids, Advanced_Grids | Community grid guidance (community tier). Subpages per summon, e.g. Advanced_Grids/Tiamat (subpages found by search 2026-12-26, not opened) |
-| Unite_and_Fight | Guild War overview. The preparation page is linked from the site's left sidebar (player report, 2026-12-26; not opened) |
-| Valor_Badge, Lapis_Merit, Eternals_Transcendence, Replicard_Sandbox | Badge shop, transcendence costs, Sandbox drops (found by search 2026-12-26, not opened) |
+| Basic_Grids, Advanced_Grids | Community grid guidance (community tier). Subpages per summon, e.g. Advanced_Grids/Tiamat. Prefer a browser: plain fetch can cut off before the grid templates (subpages: maintainer read, 2026-12-26) |
+| Unite_and_Fight/Preparation | Guild War preparation, one element at a time. Reused between events: check its header against the event date on Main_Page (maintainer read, 2026-12-26) |
+| Valor_Badge, Lapis_Merit, Replicard_Sandbox | Badge shop and which stock resets, Lapis Merit sources, box gauge and Lucky Loot (maintainer read, 2026-12-26) |
+| Eternals_Transcendence | Materials per stage (not opened) |
 
 Known 404: Upcoming_Content, Quests, Free_Quests, News.

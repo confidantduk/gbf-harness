@@ -64,7 +64,7 @@ With no roster or account notes loaded, the builders recommend from everything i
 - **Calibration provenance.** The `gbf_calc.py` test fixtures and the calibration notes in `caps.md` come from one account's decks. They test the formula, not a typical grid; a second account's captures are the open check.
 - **No scripts, no exact damage.** Without code execution the calc gives hand-worked ratios between options, not absolute figures.
 - **Tested on one LLM.** Built and battle-tested on Claude, including a run with only web fetch and search. `gbf-setup` and `LITE.md` were tested with simulated beginners only, `LITE.md` on a small Claude model with no web access. Loading and triggering on other models is untested; reports welcome.
-- **Farm planner figures.** Badge and Lapis Merit prices came from search excerpts of gbf.wiki, not a direct page read, and the sextant average is one player's estimate. `gbf-farm-planner` says to confirm them in game.
+- **Farm planner figures.** Badge shop stock and the Sandbox box guarantee were read from gbf.wiki on 2026-12-26; a few other prices came from search excerpts. The sextant average is one player's estimate and the worst case is calculated. Each is labelled, and `gbf-farm-planner` says to check the shop before spending.
 - **Dates.** Cap tables and skill values carry the date they were read. Recheck anything older than your profile's `staleness_days`.
 
 ## Contributing

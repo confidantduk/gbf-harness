@@ -44,7 +44,7 @@ Give a provisional answer in the same message where you can, labelled as unverif
 
 | Source | Status | Use for |
 |---|---|---|
-| gbf.wiki article pages | Plain fetch worked in 2026-10 (may be summarised) but was refused (403) on 2026-12-26: try once, then browser or paste list. A browser gives exact text | Primary source for kits, auras, raid mechanics, numbers |
+| gbf.wiki article pages | Plain fetch works in some setups (may be summarised) and is refused (403) in others; both seen 2026-12-26. Try once, then browser or paste list. A browser gives exact text | Primary source for kits, auras, raid mechanics, numbers |
 | gbf.wiki API, Cargo, Special: pages, ?action= URLs | Blocked by robots.txt | Nothing. Do not try |
 | Web search for gbf.wiki pages | Works poorly | Last resort for finding a title |
 | gbfguide.com | Works, shows last-modified | Secondary: raid strategy, honor thresholds, cross-checks |
