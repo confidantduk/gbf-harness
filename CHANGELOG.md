@@ -1,5 +1,8 @@
 # gbf-harness changelog
 
+## 1.7.1 (2026-12-26)
+- gbf-farm-planner: removed angle brackets from the skill description. claude.ai reads them as XML tags and refused to install 1.7.0.
+
 ## 1.7.0 (2026-12-26)
 - New skill gbf-farm-planner: answers "what should I farm next?" with one ranked list. No element named: follows the next Guild War: Unite_and_Fight/Preparation with Advanced_Grids. Element named: follows gbf.wiki Advanced_Grids. Magna by default, Primal only when asked. Covers Eternals, Evokers, current events and time per day.
 - New references/badges-and-lapis.md: Valor Badge reserve (default 300), which shop stock resets and when (Sunlight Stone Pack is the one to buy every Unite and Fight), when to buy Lapis Merit, and Doppelworld Sextants planned on the average (about 90, one player's estimate) with the worst case (about 126, calculated). Every figure says how it was obtained.

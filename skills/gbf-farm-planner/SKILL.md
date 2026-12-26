@@ -1,6 +1,6 @@
 ---
 name: gbf-farm-planner
-description: "Decide what a Granblue Fantasy (GBF) player should farm, build or spend on next: compares their grid, characters and time with the next Guild War (Unite and Fight), current events, or one element's target grid, and returns one ranked list. Use for 'what should I farm next', 'what's next', 'what am I missing', 'how do I prepare for GW', 'I want to focus on <element>', which Eternal or Evoker to work on, and how to spend Valor Badges, Lapis Merit or Doppelworld Sextants. Defaults to Magna (Omega) grids; Primal only when asked."
+description: "Decide what a Granblue Fantasy (GBF) player should farm, build or spend on next: compares their grid, characters and time with the next Guild War (Unite and Fight), current events, or one element's target grid, and returns one ranked list. Use for 'what should I farm next', 'what's next', 'what am I missing', 'how do I prepare for GW', 'I want to focus on fire' (or any element), which Eternal or Evoker to work on, and how to spend Valor Badges, Lapis Merit or Doppelworld Sextants. Defaults to Magna (Omega) grids; Primal only when asked."
 ---
 
 # GBF Farm Planner
