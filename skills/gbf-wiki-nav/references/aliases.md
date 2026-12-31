@@ -43,6 +43,17 @@ Eternals: EN names are the original-language numerals (Eahta, Anre); JP and many
 | Dark Opus (weapon family) | | dopus | player, 2026-10-10 |
 | Zechariah | アバ琴 | | player image match, 2026-11-27 |
 | Lapis Merit | | Blue Merit | note.com tally (machine translated), 2026-12-26 |
+| Galilei's Insight | ガリレオ・サイト; ガリサイ | | gbf.wiki id 1040211600, 2026-12-29 |
+| Taisai Spirit Bow | フォリア弓 | Pholia bow, Foria bow | gbf.wiki id 1040708700, 2026-12-29 |
+| Rubea Stiria | ヤチマ弓 | Yatima bow | gbf.wiki id 1040713800, 2026-12-29 |
+| Dracosius | ハイラ短剣 | Payila dagger | gbf.wiki id 1040119000, 2026-12-29 |
+| Calamitous Aquashade | 水禍の麗傘; ワム斧 | Wamdus axe | gbf.wiki id 1040315500, 2026-12-29 |
+| Shishio | 黒漆太刀 | | gbf.wiki/Shishio, 2026-12-31 |
+| Higurashi | 晩蝉 | | gbf.wiki/Higurashi, 2026-12-31 |
+| Hrunting | フルンティング | | gbf.wiki/Hrunting, 2026-12-31 |
+| Andromeda | アンドロメダ | | gbf.wiki/Andromeda, 2026-12-31 |
+| Hraesvelgr | フレズヴェルク | | gbf.wiki/Hraesvelgr, 2026-12-31 |
+| Illustrious Weapons (150 Gold Moon series) | ルミナスシリーズ | | kamigame series list, matched by the five weapons above, 2026-12-31 |
 | Omega Rebirth weapons (Omega III) | | M3, Magna III | gbf.wiki series category, 2026-10-21 |
 
 Dark Opus has a Renunciation series and a Repudiation series with similar names. Keep them distinct; confirm which one before naming a weapon or its skills.

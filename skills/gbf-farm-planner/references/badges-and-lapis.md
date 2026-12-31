@@ -15,7 +15,7 @@ Numbers in brackets are prices in Valor Badges.
 | Stock that **resets each Unite and Fight** | Eternity Sand (100), Sunlight Stone Pack (275), Gold Brick Pack (450), Sephira Evolite Pack (500), Theorem Chisel Pack (500), and smaller packs | gbf.wiki/Valor_Badge; maintainer read |
 | Stock that **resets each Dread Barrage** | Providence Globe (80), Astral Votum (90), Astral Spiritus (340), Apocalyptic packs (100 and 550) | gbf.wiki/Valor_Badge; maintainer read |
 | When stock resets | At the start of the event | Player report, 2026-12-26 |
-| Resetting stock worth buying | Sunlight Stone Pack, once every Unite and Fight. The rest usually isn't worth the badges | One experienced player's view, 2026-12-26 |
+| Resetting stock worth buying | Sunlight Stone Pack, once every Unite and Fight. The rest usually isn't worth the badges | Two experienced players' view, 2026-12-26 |
 | Most badges per event | 525 Unite and Fight, 300 Dread Barrage | gbf.wiki, page not recorded; search excerpt, undated |
 | Eternal transcendence | Lapis Merit at stage 3 and stage 5 | gbf.wiki/Eternals_Transcendence; search excerpt |
 | How many each time | 1 | gbf.wiki/Lapis_Merit; maintainer read |

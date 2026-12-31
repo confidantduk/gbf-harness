@@ -33,7 +33,22 @@ It records items as the game loads them in the browser, into a cache. An export 
 4. **Drop guard.** If any kind/element count falls more than 10% vs the previous roster, the script writes nothing and lists the items that would be removed. Show the player that list and ask: missed tab (re-export after opening it) or real (sold/fused, re-run with `--accept-drops`). Never pass `--accept-drops` without the player's answer.
 5. Report to the player only: drops, Added, Removed, Changed (level, uncap, SL, awakening, ring, Odious). No full roster dumps.
 6. Save `roster_state.json` and the regenerated `gbf_roster_<element>.md` files back to the player profile. No persistent notes: hand the files to the player and say to attach them next time.
-7. In later sessions read only the `gbf_roster_<element>.md` for the element in play. Never read `roster_state.json` into context; the next import needs it as a file.
+7. In later sessions ask the file, don't read it (below). Read `gbf_roster_<element>.md` only to browse a whole element. Never read `roster_state.json` into context.
+
+## Asking the roster
+
+Needs `roster_state.json` as a file on disk. If the notes tool returns a file path for it, use that path; if it would return the text itself, use the element file instead.
+
+```
+python3 -I scripts/gbf_index.py find   roster_state.json "Yatima" "Fiendspear" --aliases <aliases.md>
+python3 -I scripts/gbf_index.py routes roster_state.json plan.txt --deck 215 --element fire --aliases <aliases.md>
+python3 -I scripts/gbf_index.py docs   INDEX.md doclist.txt
+```
+
+- `find`: one line per copy, with its copy id and the date it was last seen.
+- `routes`: turns a build sheet into direct in-game links plus the `plan` for `__gbf.check()` (`gbf-capture` references/build-party.md). Copies that differ are listed for a choice, never picked silently.
+- `docs`: notes the router forgot, and router lines whose note is gone. Run it after adding a note.
+- `NOT IN FILE` is not "not owned": check the newest capture note or the game's list. `--aliases` is the table in `gbf-wiki-nav` references/aliases.md.
 
 ## Rules
 

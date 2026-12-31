@@ -1,5 +1,67 @@
 # gbf-harness changelog
 
+## 1.7.9 (2026-12-31)
+- gbf-session-retro: new step 10 and references/share-fixes.md. When a fix would help every player, it offers to draft an issue for this repository: checks for a newer version and a duplicate, strips account details, shows the text, and posts only on a yes. It also offers to start a log when notes can be written and none exists. New setting `share_fixes`; new capability `issue_post`.
+- gbf-grid-builder: any answer with Odious weapons shows each copy's Befoulment and what it costs in this setup, beside what it gives. gbf-calc columns.md: how each of the 8 types applies and how to price it (gbf.wiki/Befoulments, edited 2026-12-29).
+- gbf-setup: beginner setup is two pastes, the instructions and one element note. Rank, classes and limits moved into the instructions; the account note is added later. The miss log is offered once the project works.
+- gbf-world: Belial can't be a support summon (player-reported). Bahamut and Lucifer are the Providence exceptions.
+- Not tested on a live request or a new simulated beginner.
+
+## 1.7.8 (2026-12-31)
+General findings that had stayed in one player's notes, moved into the skills so every player gets them.
+- gbf-world combat.md: which counter an action feeds (skill hits, any hits, normal attacks made by a button, dispels); charge attacks and triple attack counters, with Burst Refrain; joining below an HP trigger; join timing as a full auto lever; full auto toggles are saved per class and per character, not per party.
+- gbf-world entities.md: counter resources (cleanses, buffs received) as an archetype lever. content.md: the Odious raid aura stops at 20 Exorcision levels on the two pages read with a maximum.
+- gbf-farm-planner: new references/gold-moons.md. An Illustrious weapon to Lv250 is 200 Gold Moons, not 150. Every top option on a fixed list gets a verdict; check a ranking's date against class releases. Sunlight Stone Pack: two players' view.
+- gbf-calc: reading status ids and damage sources in a log, how to ask for a capture, record a rule's fitted range, compare decks under the same support summon. Corrected: Burst Refrain lowers foe DEF by 50%, not 12%.
+- gbf-grid-builder: read every clause of a main aura before comparing summons.
+- gbf-team-builder: short path for a comp already settled. gbf-world and gbf-team-builder also trigger on casual questions.
+- gbf-wiki-nav: GameWith and granblue.team addresses; 6 aliases. gbf-capture: which sets hold 13 weapons.
+- gbf-session-retro: every new note is sorted MOVE or KEEP when written, and MOVE items get a log row naming the skill file.
+- Player-reported lines are labelled with a date. No scripts changed.
+
+## 1.7.7 (2026-12-31)
+In-game links directory, for every player.
+- gbf-capture: new references/links.md. Direct links to party screens, pickers, item pages, inventory tabs, stashes, Manatura and support summon Auto Pick, with what each part means, all filter keys, and series values. Opened live on one account unless marked `code`.
+- Filters by link: rarity and element on the pickers and Auto Pick (these overwrite the saved filter), and a temporary filter for inventory and stashes that leaves the saved one alone.
+- build-party.md: support summon Auto Pick can be set as part of a build. The steps are from the screen and a player's account, not yet run by an agent.
+- capture.js: manatura() opens the newest party's Manatura page. The same link logic was run live; the function itself was tested on made-up data.
+- SKILL.md: the route table moved to links.md.
+
+## 1.7.6 (2026-12-31)
+Fixes four misses the player found in the first live build.
+- gbf-capture build-party.md and capture.js: new autos() reads the full auto toggles of front units and MC; any needed skill that is OFF becomes a named player step. The same reading logic was run live on 3 characters and the class page, before it was put in the script.
+- gbf-capture build-party.md, gbf-team-builder, dossier template: player steps come first, numbered, one action each, with the current reading.
+- gbf-team-builder step 10: test every summon aura's condition against the team. A sub aura that needed an absent unit had been set.
+- gbf-team-builder step 5: justify subskills against the class's other mastery skills, with a runner-up.
+- gbf-capture build-party.md: picking a subskill needs an OK.
+- missing() from 1.7.5 is still tested on made-up data only.
+
+## 1.7.5 (2026-12-31)
+Fixes three faults from the first live build on 1.7.4 (15 swaps, one party).
+- gbf-capture build-party.md and capture.js: new missing(plan) checks planned weapon ids against the game's list before any link. One saved id was out of date; its link gave a Network Error and the reload cleared the script.
+- gbf-capture build-party.md: Select also sits lower on items with an Equipment Restrictions panel. One summon was missed in a batch for this; check() caught it.
+- gbf-capture build-party.md: read the conjured manatura at the end. The copied party held a different one from the plan.
+- Confirmed live on 1.7.4: scan(), index(), check(), direct links for all three item kinds, batched swaps. missing() was tested on made-up data only.
+
+## 1.7.4 (2026-12-31)
+Faster team builds. Two real builds took 130 and 145 tool calls, mostly re-reading pages already in the notes and finding items through filtered lists.
+- gbf-team-builder: quick and full depth, set by `effort_mode`. A dated kit card now counts as read. Builds end in a build sheet. New checks: boss, boss element and team element in one line first; HP triggers against boss HP; charge attack buffs before advising charge attacks off; keys and awakenings carried over from the source.
+- gbf-capture build-party.md: direct links to an exact copy, three swaps per call, subskill categories, class change, 10 and 13 weapon sets. capture.js: scan(), index(), check(), copy ids in items(), class and subskills in party().
+- gbf-roster: new scripts/gbf_index.py answers ownership questions, turns a build sheet into in-game links, and checks the router against the notes.
+- gbf-setup: INDEX.md router format. gbf-capture: party index.
+- gbf-session-retro: one read and one write; the full log is searched, not read.
+- gbf-wiki-nav: source table, transcripts and JP news moved to references/source-access.md; `Advanced_Grids/<Summon>/<Raid>` lookup; 5 aliases.
+- gbf-calc battle-log.md: compare the log with the plan before reviewing. gbf-grid-builder: checks before scarce uncap items or a Primal move. gbf-world: Wizard Origin manatura cost. gbf-capture: filter restore, summon stash route, say what a change unlocks.
+- Tested: gbf_index.py on one real roster file (it first picked the wrong element of a weapon that exists in all six; fixed), capture.js on made-up data. Not yet run in a live build.
+
+## 1.7.3 (2026-12-29)
+1.7.2 is reserved for a pending contribution.
+- gbf-capture: new references/build-party.md, setting a planned party in game on direct request. Copies the closest set into an empty or scratch slot, changes only the differences, checks each item before equipping, verifies the result and the original. Never starts a battle or spends anything. Run once on a real account (3 weapons, 3 characters, 1 summon, Quick Summon, 1 subskill); not run a second time from these notes.
+- scripts/capture.js: party() and items(), short readouts of the equipped party and the visible list.
+- gbf-grid-builder: live party before proposing when a browser is available; play style fixed before judging penalties; guide grid pictures read in a browser.
+- gbf-world: Befoulment types ranked by play style, not a flat list; one manatura at a time.
+- Settings party_edit and scratch_party; ADAPTERS.md: game_party_edit.
+
 ## 1.7.1 (2026-12-26)
 - gbf-farm-planner: removed angle brackets from the skill description. claude.ai reads them as XML tags and refused to install 1.7.0.
 - New scripts/check_plugin.py, run on every pull request: fails on angle brackets in skill frontmatter or the manifests, a skill name that doesn't match its folder, or a missing or overlong description.

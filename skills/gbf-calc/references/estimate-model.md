@@ -195,6 +195,8 @@ Icon codes are for reading the payload only. Never ask a player to find or name 
 3. **Name weapons from the roster.** Pick specific owned weapons from the player's roster (no roster: ask what they own), label any skill-type guess as a guess, and let the payload confirm. Re-read the roster for every new step; never reuse a weapon name from an earlier capture without checking it is in the roster. Never phrase a step in payload field names or icon codes.
 4. **Flag stale captures.** If a capture's weapon IDs and estimates exactly match a previous capture, the player copied an old response (or changed the grid without refreshing). Say so before fitting anything.
 5. A class with no specialty or mastery perks on the test weapons (e.g. Priest at ML1 with staff/spear) gives the cleanest param ATK.
+6. **Record the range each fitted rule was fitted on:** largest raw value and grid size. When a capture outside that range misses, re-read the formula page's section on that exact output before fitting anything. A rule such as "no cap applies" can hold on small grids only because they never reached the cap.
+7. **Compare two decks only under the same support summon.** Check that `damage_info.summon_name` matches in both, or that both have none, before reading a difference in the estimates. Same for two screenshots.
 
 ## Open
 
