@@ -75,7 +75,7 @@ Against a default enemy (Trial Battles' Extreme Lignoid+), an unbuffed non-crit 
 | `references/estimate-model.md` | Party screen estimate formula, deck payload fields and icon map, checking a calc against the server estimate, designing calibration captures |
 | `scripts/gbf_har_turns.py` | Turning a battle HAR into a short per-turn summary (omens, cancels, damage taken, deaths) for raid diagnosis |
 | `references/battle-log.md` | Reading battle responses from a HAR, what they expose, and how to design a battle calibration capture (Trial Battles, Extreme Lignoid+) |
-| `references/columns.md` | Weapon skill values by level, Enmity and Stamina curves, modifier placement for class skills and specific effects |
+| `references/columns.md` | What each Odious Befoulment costs and how to price it, weapon skill values by level, Enmity and Stamina curves, modifier placement for class skills and specific effects |
 
 ## Tool note
 

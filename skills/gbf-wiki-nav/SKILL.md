@@ -5,11 +5,11 @@ description: "How to find and verify Granblue Fantasy (GBF) information: fetchin
 
 # GBF Wiki Navigation
 
-Recollection about specific GBF units, weapons and fights is unreliable. Look them up. This skill is how to do that well given what the tools can and cannot reach (tested 2026-10-05 to 2026-10-07).
+Recollection about specific GBF units, weapons and fights is unreliable. Look them up.
 
 ## Before any lookup
 
-1. **Read local notes first.** If the player keeps notes (raid dossiers, kit cards, account docs), read them and fetch only what they don't cover. Compare a note's date with the live page's last-edited date before trusting it.
+1. **Read local notes first.** If the player keeps notes (raid dossiers, kit cards, account docs), read them and fetch only what they don't cover. If there is an `INDEX.md`, it says which. A kit card that passes `gbf-team-builder` step 9 replaces the fetch. Compare a note's date with the live page's last-edited date before trusting it.
 2. **Map the name.** Resolve EN name, JP name and community shorthand (e.g. a unit's EN name may differ from what players call it, and JP pages index by katakana or kanji). Do this before claiming a player does or doesn't own something, and before any search. Content creators have JP names too; search those, not a romanised guess. Check `references/aliases.md` first. When a source confirms a mapping that isn't there, hand it to the session retro to add. A shorthand with no confirmed mapping stays "unknown" in the answer: never map it to an owned item by guess.
 3. **Pick the source by question type** (routing table below), not by habit.
 
@@ -17,11 +17,7 @@ Recollection about specific GBF units, weapons and fights is unreliable. Look th
 
 Some sources need more than plain web fetch. Name the capability; the player's setup decides how it is provided.
 
-| Capability | Needed for |
-|---|---|
-| `web_fetch` / `web_search` | Wiki pages, JP guide sites, news snippets |
-| `logged_in_browser` | Exact page text, bot-blocked sites, X |
-| `transcript_source` | Video guides (the player supplies the transcript) |
+`web_fetch` / `web_search` for wiki pages and JP guides, `logged_in_browser` for exact text and sites that refuse plain fetch, `transcript_source` for videos.
 
 If a capability is missing, say what couldn't be checked and ask the player for that specific input.
 
@@ -38,23 +34,11 @@ If you only do one, do number 1.
 
 Give a provisional answer in the same message where you can, labelled as unverified. Don't ask again for pages the player skipped.
 
-**Game pages are read-only.** In a browser on the game or a roster tool, never click anything that spends, sells, uncaps, sets a party or changes settings. Read, then hand the action to the player. The one exception is the list filter dialog inside the opt-in `gbf-capture` skill, which records and restores it.
+**Game pages are read-only.** In a browser on the game or a roster tool, never click anything that spends, sells, uncaps, sets a party or changes settings. Read, then hand the action to the player. Exceptions, both in the opt-in `gbf-capture` skill: the list filter dialog, and setting a party when the player asks for it.
 
-## What works and what does not
+## Access in short
 
-| Source | Status | Use for |
-|---|---|---|
-| gbf.wiki article pages | Plain fetch works in some setups (may be summarised) and is refused (403) in others; both seen 2026-12-26. Try once, then browser or paste list. A browser gives exact text | Primary source for kits, auras, raid mechanics, numbers |
-| gbf.wiki API, Cargo, Special: pages, ?action= URLs | Blocked by robots.txt | Nothing. Do not try |
-| Web search for gbf.wiki pages | Works poorly | Last resort for finding a title |
-| gbfguide.com | Works, shows last-modified | Secondary: raid strategy, honor thresholds, cross-checks |
-| JP guide sites (e.g. kamigame.jp, gameranbu.jp) | Works with plain fetch; search by JP name | Comps people actually run, honor and damage examples, new content |
-| gbf-wiki.com (JP wiki) | Deep links silently return the homepage | Effectively unusable |
-| Official news (granbluefantasy.com) | Renders empty | Unusable |
-| x.com | Plain fetch blocked. Works with `logged_in_browser`; text extraction returns one post, so feeds need screenshots | First-week findings, clears, news. Community tier |
-| Community team databases (e.g. granblue.team) | Plain fetch bot-blocked; needs `logged_in_browser`. Thin on Hard content; cards show portraits, not names | Last resort for comps |
-| YouTube | Page fetch and caption endpoints return nothing usable | Via `transcript_source` only |
-| Web search for JP news (e.g. Famitsu) | Works via snippets | New release announcements |
+gbf.wiki article pages are the primary source: try a plain fetch once, then a browser, then the paste list. Never open its API, `Special:` pages or `?action=` addresses (robots.txt disallows them), and leave 5 seconds between gbf.wiki page loads. X and team databases need `logged_in_browser`; videos need a transcript. Per-source status, the transcript request block and JP news steps: `references/source-access.md`.
 
 If a plain fetch of a public page is refused or drops the section you need, use the player's own `logged_in_browser` for it if the setup has one, and for later reads of that site in the session. Without one, move to the next source or put the page on the paste list. Never use a cache, mirror or proxy to get around a block, and never call an address the site's robots.txt disallows. Don't ship a kit or omen claim marked "fetch blocked" while a browser is available.
 
@@ -74,12 +58,13 @@ If a plain fetch of a public page is refused or drops the section you need, use 
 
 1. **Fetch by exact title**, not by search: `https://gbf.wiki/<Title_With_Underscores>`. Keep parentheses and colons, e.g. `https://gbf.wiki/Narmaya_(Summer)`, `https://gbf.wiki/Cosmos_(Raid)` for a co-op raid, `<Name>_(SSR)` for an Arcarum summon, `https://gbf.wiki/Mortality_Verboten:_Nihuyvintae_(Hard)`.
 2. **Resolve which entity you have.** Read the hatnote or version list at the top before using anything. See disambiguation below.
-3. **Ask narrow, quote-based questions in the fetch prompt** (if your fetch tool takes one). Some fetch tools summarise pages and has dropped sections and contradicted itself (it reported both 6 and 18 players for the same raid in two fetches). Prompt pattern:
+3. **Ask narrow, quote-based questions in the fetch prompt** (if your fetch tool takes one). Some fetch tools summarise, drop sections, and contradict themselves between fetches. Prompt pattern:
    > "Quote verbatim the <section> section. Also return the meta article:modified_time value. If the section is not present, say so."
 4. **Do not "correct" a verbatim quote because it looks wrong to you.** A water raid that cuts every element except Earth is correct (Earth beats Water). Check the game logic before calling a quote an extraction error.
-4b. **Exact text (omen cancel wording, multi-line conditions, footnotes): use a real browser, not plain fetch.** If a browser tool is available, open the exact-title page and run a short page script that returns the raw text around a keyword (e.g. the CANCEL block) with line structure kept. Tooltips sit inline in the text, so strip them if needed. Tested 2026-10-06: this returned two-line cancel conditions that a summarising fetch had dropped. In-page `fetch('/Other_Page')` on the same site also works for reading a second article.
-4c. **Full kit or raid text in one read: use the browser's page-text extraction on the exact-title page.** Tested 2026-10-14: it returned a whole character page (C.A., skills, support skills, gameplay notes) in one call, with tooltips already folded in. A summarising fetch tool may paraphrase and refuse verbatim quotes; treat its output as a summary only. Some browser script outputs are truncated at about 1,000 characters, so page-text extraction beats a script for long reads. The `/Grids` subpage is the exception: its unit names only appear after scripts run, so a plain fetch returns none; read it with a page script in a browser.
+4b. **Exact text (omen cancel wording, multi-line conditions, footnotes): use a real browser, not plain fetch.** If a browser tool is available, open the exact-title page and run a short page script that returns the raw text around a keyword (e.g. the CANCEL block) with line structure kept. Tooltips sit inline in the text, so strip them if needed. A summarising fetch has dropped two-line cancel conditions before.
+4c. **Full kit or raid text in one read: use the browser's page-text extraction on the exact-title page.** One call returns a whole character page, tooltips included. A summarising fetch tool may paraphrase and refuse verbatim quotes; treat its output as a summary only. Some browser script outputs are truncated at about 1,000 characters, so page-text extraction beats a script for long reads. The `/Grids` subpage is the exception: its unit names only appear after scripts run, so a plain fetch returns none; read it with a page script in a browser.
 4d. **Long pages (raids, Odious weapons, units with many skills) and `/Grids`: browser first.** Plain fetch may be refused, return the whole page, or lose anything past the first third. Read only the section you need. Long percent-encoded JP addresses also fail in some fetch tools; find the address by search or from the site's index, never by guessing it.
+4e. **Team grids for a raid:** the raid's `/Grids` page is built from `Advanced_Grids/<Summon>/<Raid>` (e.g. `Advanced_Grids/Colossus/Hexa`; the summon's short name, without "Omega"). Open that page itself in a browser: it is one element, so it is far shorter. Take seat order, swaps, keys and omen notes from it.
 5. **Cross-check any number a decision rests on** (HP, trigger %, cancel conditions, aura values) against a second fetch or gbfguide.com.
 6. **Record freshness.** Note the page's last-edited date. When several sources answer "what are people running", read the most recently edited first. In-game text beats the wiki when the two disagree (`gbf-world` combat.md, Omen timing). A page last edited before a balance change you know of is suspect.
 7. **If a title 404s or is blocked, go one level up before searching.** Many sub-items have no page of their own and live as rows on a parent or list page (manaturas on `Manatura`, Odious weapons on `Odious_Weapons`, Dark Opus pendulum skills on the weapon page, crest tiers on `Crests`). Order:
@@ -118,20 +103,6 @@ Community claims (Reddit, X, guide synthesis, videos) are "community" tier in co
 
 The player's own trusted sources (profile `extra_sources`) slot in at the tier their track record earns.
 
-**Adding a source to a shared list** needs all of: it shows its working, it is active within its stated cadence, it was confirmed correct in at least one real use, and it fills a gap (a question type or language not already covered). Until then it is a candidate.
-
-## Video guides
-
-Video analysis is often the best source for "why" and for JP meta comps, but it can't be read directly. Ask the player for a transcript with this block, best video first, max 2 per question:
-
-```
-Transcript needed: <video title> - <URL>
-Why: <what it should settle>
-Language: Japanese (auto) or English (auto)
-```
-
-Pick Japanese when unit, weapon or raid names matter (auto-translation mangles them). When the transcript arrives, distill the answer, tag it community, and offer to file the durable part into the player's raid notes.
-
 ## Screenshots
 
 Read mechanical fields only (levels, uncap stars, numbers, flags). Never name a unit or weapon from its art, and never infer element from icon colour. Ask the player for names, or for a structured export if their setup has one.
@@ -145,7 +116,3 @@ Some facts are faster to settle in game than online. `references/in-game-checks.
 ## Reading a raid live (no stored guides)
 
 Raid facts are never cached in skills. Read the fight's full gbf.wiki page each time it matters (not the summary or honors table). Pull: version, HP, triggers, omens with exact cancel wording, special attacks, phase thresholds, DEF, friend summon availability, and anything that punishes a team shape. `references/dossier-template.md` is the checklist for what to extract. For a unit's kit, `references/kit-card-template.md` is the matching checklist. A player may keep their own dated notes; if so, read those first (see "Before any lookup") and fetch the page only for gaps or when the page is newer than the note. Every number pulled is scoped to that exact raid and version.
-
-## JP news
-
-New content appears in Japan first. For "what's new" questions: web search with JP terms (グラブル plus the topic, or Famitsu), X JP search if `logged_in_browser` is available (`x.com/search?q=<JP terms>&f=live`, narrow terms only), then gbf.wiki/News_<year> for what has been translated. State the date of every item. If nothing turns up, say so and ask the player to paste the announcement.

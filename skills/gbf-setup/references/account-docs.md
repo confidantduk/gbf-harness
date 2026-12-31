@@ -4,6 +4,8 @@ Rules for all of them: one fact per line, each with a date; `not set` for unknow
 
 ## gbf_account_state.md
 
+Not needed at the start: rank, classes and limits begin in the project instructions. Add this note when they outgrow that, and move the lines instead of copying them.
+
 ```
 # Account state
 Facts older than 14 days: confirm before building on them.

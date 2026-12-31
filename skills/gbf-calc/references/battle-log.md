@@ -12,6 +12,15 @@ First mapped 2026-10-19/20 from three captures: a buffed raid fight and two sing
 
 The HAR file arrives as an upload. Read it with a script, never into context. For raid diagnosis (what readied when, which cancels landed, who died to what) run `python3 -I scripts/gbf_har_turns.py run1.har`; a log from a full-HP start also shows how fast the boss's charge diamonds fill. Without `script_execution`, ask the player for screenshots of each omen popup and the turn number instead. Before reading, check it for cookies and auth headers. Request URLs carry `uid`, `token` and `sid` query parameters, so never echo URLs. Skip the game's start page document, which holds a session state.
 
+## Before reviewing a run
+
+1. **Compare the log with the plan first.** List the class, units, summons, support and subskills in the log and note every difference. Never advise on a summon or unit that wasn't in the party used.
+2. **Support summon:** read it from the result page (`supporter_user.summon_name`). If it isn't there, ask.
+3. **When a prediction misses, doubt the prediction first**, then the player's setup.
+4. **Status ids:** name an id from the raid page's icon file before drawing a conclusion from it. The log gives numbers only, and the number in the icon's file name is the same id. Invented example: the log shows `9001_3`; on the raid page the icon beside "Frostbite" has 9001 in its file name, so the ally has Frostbite, and `_3` is level 3. Two statuses in one raid can have similar numbers and move together, so look up each one.
+4b. **What caused this damage?** Walk `scenario[]` of `normal_attack_result.json` in order and keep the last boss command seen before each player damage line: that is the source. Some skills log with no name: report them as unnamed, don't guess.
+5. Note the boss HP at the first logged action: it decides which triggers landed when.
+
 ## Where damage lives
 
 Endpoints: `POST /rest/raid/<action>.json` (solo quests and Trial Battles) and `POST /rest/multiraid/<action>.json` (raids). Actions: `start`, `normal_attack_result`, `ability_result`, `summon_result`, `fatal_chain_result`.
@@ -28,7 +37,15 @@ Endpoints: `POST /rest/raid/<action>.json` (solo quests and Trial Battles) and `
 
 Supplemental is folded into the main hit's `value`; it is not a separate entry.
 
+## Asking the player for a capture
+
+- First state in one line which open question it answers. If no result could change a rule or the advice, don't ask.
+- At most 2 numbered asks. Give the deck in one line (class, main hand, summons, support), then the action: "start recording, press Attack once, attach the file".
+- Give each prediction in one line. Keep the design reasoning out of the request.
+
 ## Designing a battle calibration capture
+
+**Check the target is reachable first.** For cap work, compute the estimate on that class before planning steps: it scales with the class's param ATK, and a plain row class can sit far below an Origin class on the same grid (about half to 70% in one set of captures), under the cap you want to test. If it can't reach the cap, use the player's real class and read the cap from capped hits.
 
 A buffed real fight cannot test the formula: every input that matters is hidden and the hits sit at caps. Use this instead:
 
@@ -49,7 +66,7 @@ A support summon whose main aura matches the MC's element changes everything tha
 - Rallying Gong (crew) starts the MC at 30% bar.
 - **Full Elixir** fills the bar and HP. Trial Battles elixirs are free. Works for every class tested (Priest, Wizard Origin). Preferred: no HP loss, no buffs.
 - Splitting Spirit converts HP to bar (+70% for ~18% HP here). Leaves Enmity active: avoid. Wizard Origin cannot gain bar from it.
-- Burst Refrain (Wizard Origin) gives C.A. Flash + Reactivation but debuffs the foe's DEF 12%. Not usable for calibration.
+- Burst Refrain (Wizard Origin) gives C.A. Flash + Reactivation but also lowers the foe's DEF (50% for 2 turns, gbf.wiki/Wizard_Origin, edited 2026-10-04). Not usable for calibration.
 - Sequence per fight: start fresh, Full Elixir, Attack. The C.A. replaces the normal attack.
 
 ## Fight hygiene

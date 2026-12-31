@@ -47,6 +47,23 @@ Source: kamigame (JP third party), pages dated 2022 and 2024. Structure is relia
 | Assassin's Motivating Draft | Normal frame despite being stackable |
 | Chain burst | Uses already DEF-reduced C.A. damage; element advantage applies again |
 
+## Pricing a Befoulment
+
+How each type applies, from gbf.wiki/Befoulments (edited 2026-12-29). Read the type and the current value of each copy first; the value alone doesn't tell the type.
+
+| Type | How it applies | Price it as |
+|---|---|---|
+| ATK Lowered | Its own multiplicative ATK modifier | Every hit x (1 - total) before the cap. Costs little on hits deep in the soft cap (inference) |
+| C.A. DMG Lowered | Its own multiplier, C.A. only, separate from ATK Lowered | C.A. damage x (1 - total) before the cap. Zero with charge attacks off |
+| Skill DMG Lowered | Adds with skill damage modifiers | Subtract from the skill's multiplier: a 500% skill at -21% deals 479%, about 4% less. Small on capped skills |
+| HP Lowered | Its own multiplicative HP modifier | Party HP x (1 - total). Decides raids with an HP check |
+| DEF Lowered | Adds with the Bloodrage weapon skill, multiplies with character passives | More damage taken from every hit that DEF reduces; plain damage isn't affected (inference) |
+| Multiattack Rate Lowered | Adds with other multiattack. Weapon multiattack boosts still cap at 75% | Subtract from DA and TA. Free only if the party is still over what it needs |
+| Turn Damage | Uncapped plain damage at the end of each turn, from max HP | Value x turns, against the party's healing. DEF doesn't reduce plain damage (inference) |
+| Debuff Success Rate Lowered | Adds with other debuff success | Matters where the fight counts debuffs landed, or the plan rests on one landing |
+
+Copies of the same type add up. To price one weapon, compare the total with and without it: with 14% ATK Lowered in total, of which one copy is 8%, dropping that copy gives 0.94 / 0.86, about 9% more damage before the cap. The party screen's HP already includes HP Lowered. Its damage estimate leaves out the skill, C.A., debuff and turn damage types; whether it includes ATK Lowered hasn't been checked.
+
 ## Unresolved, with in-game checks
 
 | Question | Check |

@@ -1,11 +1,11 @@
 ---
 name: gbf-farm-planner
-description: "Decide what a Granblue Fantasy (GBF) player should farm, build or spend on next: compares their grid, characters and time with the next Guild War (Unite and Fight), current events, or one element's target grid, and returns one ranked list. Use for 'what should I farm next', 'what's next', 'what am I missing', 'how do I prepare for GW', 'I want to focus on fire' (or any element), which Eternal or Evoker to work on, and how to spend Valor Badges, Lapis Merit or Doppelworld Sextants. Defaults to Magna (Omega) grids; Primal only when asked."
+description: "Decide what a Granblue Fantasy (GBF) player should farm, build or spend on next: compares their grid, characters and time with the next Guild War (Unite and Fight), current events, or one element's target grid, and returns one ranked list. Use for 'what should I farm next', 'what's next', 'what am I missing', 'how do I prepare for GW', 'I want to focus on fire' (or any element), which Eternal or Evoker to work on, and how to spend Valor Badges, Gold Moons, Lapis Merit or Doppelworld Sextants. Defaults to Magna (Omega) grids; Primal only when asked."
 ---
 
 # GBF Farm Planner
 
-Procedure only. Turns "what's next?" into one ranked list the player can start today. Event dates, recommended weapons, recipes and drop sources are read live through `gbf-wiki-nav`, never from memory. Holdings and settings come from the **player profile**.
+Turns "what's next?" into one ranked list the player can start today. Event dates, recommended weapons, recipes and drop sources are read live through `gbf-wiki-nav`, never from memory. Holdings and settings come from the **player profile**.
 
 ## 1. Pick the route
 
@@ -15,6 +15,7 @@ Procedure only. Turns "what's next?" into one ranked list the player can start t
 | "I want to focus on <element>" | **Element route:** gbf.wiki/Advanced_Grids for that element |
 | Names a raid, weapon or character | That goal. Use the raid notes or the item's page, then go to step 3 |
 | "How do I spend badges / Lapis / sextants?" | Read `references/badges-and-lapis.md`, then steps 3 and 6 for the characters and weapons competing for them |
+| "What should I buy with Gold Moons?" | Read `references/gold-moons.md`, then steps 3 and 7 |
 
 An element the player names always beats the Guild War element. If the two differ, say so in one line and follow the player.
 
@@ -47,7 +48,7 @@ An element the player names always beats the Guild War element. If the two diffe
 | Light | `Advanced_Grids/Luminiera` | `Advanced_Grids/Zeus` |
 | Dark | `Advanced_Grids/Celeste` | `Advanced_Grids/Hades` |
 
-Pick **one** grid from the page that fits their play style and goal, and name it. Play style unknown: use the page's general or full auto grid and say so. Several tiers fit: take the highest one whose core weapons they mostly own, or the first tier if you can't tell. Only a core weapon list is readable: use that, and call it a core list, not a full grid. A list built from several grids at once sends the player after weapons that never sit together.
+Pick **one** grid from the page that fits their play style and goal, and name it. Play style unknown: use the page's general or full auto grid and say so. Several tiers fit: take the highest one whose core weapons they mostly own, or the first tier if you can't tell. Only a core weapon list is readable: use that, and call it a core list, not a full grid.
 
 **Either route: what's on now.** Check current and announced events for limited-time sources of something on the list (gbf.wiki main page, then `News_<year>`). An event that doesn't help the target gets no more than one line.
 
@@ -83,7 +84,7 @@ Compare against the grid actually chosen in step 2, not every weapon the page me
 
 A capture of one element can't show the off-element items some grids use. Mark those "check first".
 
-**Grid already finished?** That means the one grid picked in step 2, not every weapon the page mentions. Say so before the goal line. Don't pad the list with weapons they don't need. Look next, in this order: characters in the target team that they own but haven't levelled (step 5), optional upgrades the page lists, extra weapon slots for the hardest fights, then offer another element.
+**Grid already finished?** That means the one grid picked in step 2, not every weapon the page mentions. Say so before the goal line. Look next, in this order: characters in the target team that they own but haven't levelled (step 5), optional upgrades the page lists, extra weapon slots for the hardest fights, then offer another element.
 
 ## 5. Add characters
 
@@ -96,7 +97,7 @@ Characters belong in the same list as weapons, not in a separate plan.
 - Decide in this order: (1) an owned one that can reach a useful stage in time goes in the plan; (2) otherwise say "weapons first" in the plan, and name one long project under "After", owned before unowned, then whichever the target page rates higher; (3) none qualifies under the next rule: leave characters out.
 - One qualifies only if the target page recommends it, or it's in the comp the player runs. Give its job in a few words, read live.
 - Work on **one Eternal and one Evoker at a time**. Prefer the one closest to a stage that changes its kit. A half-finished stage gives nothing on the day.
-- Read the next stage's materials live and list only that stage (`gbf-wiki-nav` references/upgrade-materials.md). Never quote the full path as if it were one step.
+- Read the next stage's materials live and list only that stage (`gbf-wiki-nav` references/upgrade-materials.md).
 - Long projects (a new Evoker, a transcendence) rarely finish before a close event. If it can't, list it under "After", not in the plan.
 
 ## 6. Rank
@@ -112,7 +113,7 @@ Rank what's left, top one wins:
 3. **Core weapon,** required for the grid to work, before a supporting one.
 4. **Useful past this event:** other elements, other raids, several grids.
 
-**Run counts.** Give one only with a source for the drop rate or a guaranteed trade cost. Otherwise write "rate unknown" and give the daily habit instead ("host 3 a day"). A chest chance is not a drop chance. Never invent a rate to make the plan look complete.
+**Run counts.** Give one only with a source for the drop rate or a guaranteed trade cost. Otherwise write "rate unknown" and give the daily habit instead ("host 3 a day"). A chest chance is not a drop chance.
 
 Two missing weapons still tied: compare them with `gbf-calc`, or say it's a toss-up.
 
@@ -138,8 +139,9 @@ Short by default. At most 5 rows; count the rest.
 - Leave out lines that don't apply. A badge question gets a badge answer, not the whole plan.
 - "From" names the raid, shop or recipe, read live. Not found: "source not checked".
 - Tag claims verified, community or inference, with the page date where it matters.
-- Close by offering to save the plan to the account notes. On later visits, start from it: tick off what's done, then rank again. Don't start over.
+- **Fixed list (a shop, a ticket):** give every top-ranked option a verdict, or one line on why it's out. Compare the ranking's date with the newest class releases: an older ranking undervalues weapons a new class uses.
+- Close by offering to save the plan to the account notes. On later visits, tick off what's done and rank again.
 
 ## After the session
 
-New holdings and the plan go to the player profile. Installed skill files are read-only: never edit them. For a changed price, rate or page, name the file that should change (e.g. `references/badges-and-lapis.md`) with the source and date, and hand it to `gbf-session-retro`.
+New holdings and the plan go to the player profile. For a changed price, rate or page, name the file that should change (e.g. `references/badges-and-lapis.md`) with the source and date, and hand it to `gbf-session-retro`.

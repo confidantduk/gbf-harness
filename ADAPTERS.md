@@ -15,8 +15,11 @@ The skills name capabilities, not products. This file lists each capability, wha
 | `research_agent` | Handing long reading to a helper | The LLM reads pages itself, fewer at a time |
 | `friction_log` | Recording misses for `gbf-session-retro` | The retro posts its rows in the reply and writes no file |
 | `game_payload` | Exact grid totals from the party screen, battle logs | The on-screen estimated damage before and after a change |
+| `roster_query` | Asking the roster file one question with `gbf-roster` scripts/gbf_index.py (needs `script_execution` and the file on disk) | Read the element's roster note |
 | `game_capture` | Reading inventory, stashes, Exorcision or a party deck from the logged-in game page (`gbf-capture`) | Use `roster_import`, or ask; Exorcision is read off the weapon detail screen |
+| `game_party_edit` | Setting a planned party in the game when the player asks (`gbf-capture`, references/build-party.md) | The LLM lists the swaps for the player to make |
 | `skill_delivery` | Getting skill edits live | Edits are described, not applied |
+| `issue_post` | Sending a general fix to the harness repository when the player says yes (`gbf-session-retro` step 10) | The LLM gives the text and the address, and the player posts it |
 
 **Minimum:** none. With only a chat box, use `LITE.md` or the skills plus the starter block; expect to paste pages and to get ratios instead of exact damage.
 
@@ -36,7 +39,7 @@ The skills name capabilities, not products. This file lists each capability, wha
 
 ## Account safety
 
-By default game data is captured by hand. The one exception is the opt-in `gbf-capture` adapter: an LLM-driven browser pages read-only list screens and observes the game's responses. It changes one thing, the list filter, and puts it back. It never sends or edits requests, never fights, spends or trades, and stops at any captcha. Only enable it if you accept that risk after checking the game's terms; the core skills never require it.
+By default game data is captured by hand. The one exception is the opt-in `gbf-capture` adapter: an LLM-driven browser pages read-only list screens and observes the game's responses. When reading, it changes one thing, the list filter, and puts it back. On a direct request it can also set a party, in an empty or named scratch slot only. It never sends or edits requests, never fights, spends or trades, and stops at any captcha. Only enable it if you accept that risk after checking the game's terms; the core skills never require it.
 
 ## Writing an adapter
 

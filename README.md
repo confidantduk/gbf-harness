@@ -8,7 +8,7 @@ You don't need to know how any of this works. Pick the row that fits:
 
 | Your app | Do this |
 |---|---|
-| Claude, or another app that loads skills or plugins | Install it (see Setup), then say **"set up my GBF project"**. It asks five questions and writes your notes |
+| Claude, or another app that loads skills or plugins | Install it (see Setup), then say **"set up my GBF project"**. It asks five questions, then gives you two things to save: instructions and one note |
 | An app with projects but no skills | Make a project, paste `LITE.md` into its instructions, add your account block |
 | Just a chat box | Paste `LITE.md`, then your account block from `skills/gbf-setup/references/starter-block.md`. If the app can't open web pages, expect labelled guesses, and say the boss's level and when you die |
 
@@ -25,11 +25,11 @@ Then ask things like "is my wind grid good?", "full auto team for <raid>", or "w
 | `gbf-wiki-nav` | How to find and verify a fact: exact page titles, name mapping (EN / JP / shorthand), page anatomy, freshness, fallbacks when a fetch is blocked | Stable |
 | `gbf-team-builder` | Procedure for comps, backlines, classes and summons | Stable |
 | `gbf-grid-builder` | Procedure for building and comparing weapon grids | Stable |
-| `gbf-farm-planner` | Answers "what should I farm next?": compares your grid, characters and time with the next Guild War or one element's target grid, and ranks what to get. Covers Eternals, Evokers and Valor Badges | New in 1.7.0 |
+| `gbf-farm-planner` | Answers "what should I farm next?": compares your grid, characters and time with the next Guild War or one element's target grid, and ranks what to get. Covers Eternals, Evokers, Valor Badges and Gold Moons | New in 1.7.0 |
 | `gbf-calc` | Damage pipeline, soft and hard caps, supplemental, plus a helper script that reproduces the party-screen estimate | Stable. Estimate constant checked on one account (see Known limits) |
-| `gbf-session-retro` | Logs friction at the end of a session and routes each fix to the right layer | Stable |
+| `gbf-session-retro` | Logs what went wrong at the end of a session and routes each fix to the right layer. If a fix would help every player, it offers to draft an issue for this repository | Stable. The issue step is new in 1.7.9 |
 | `gbf-roster` | Imports a "GBF Roster" browser extension export as the player's roster | Optional adapter. Skip it if you don't use that extension |
-| `gbf-capture` | Reads inventory, stashes and Odious Exorcision straight from the logged-in game page via an LLM-driven browser | Optional, opt-in adapter. Needs a browser the LLM can drive in your logged-in session; see ADAPTERS.md |
+| `gbf-capture` | Reads inventory, stashes and Odious Exorcision straight from the logged-in game page via an LLM-driven browser; can set a planned party in game on request | Optional, opt-in adapter. Needs a browser the LLM can drive in your logged-in session; see ADAPTERS.md |
 
 ## Three layers
 
@@ -69,6 +69,7 @@ With no roster or account notes loaded, the builders recommend from everything i
 
 ## Contributing
 
+- **Found something wrong or missing? Open an issue.** `gbf-session-retro` drafts it for you with your account details left out, and posts nothing unless you say yes. Turn the offer off with `share_fixes: never` in your settings.
 - A capture from a second account that tests `k` is the most useful single contribution. `gbf-calc` `references/estimate-model.md` describes the check.
 - Before a rule enters Core, test it against six players: new, manual, whale, F2P, JP reader, and someone on a different LLM. If it would be wrong or unhelpful for any of them, it belongs in Profile or Adapters.
 - Game facts need a source and a date. Name mappings go in `gbf-wiki-nav` `references/aliases.md`, one row each. If a core rule changes, check `LITE.md` still agrees.

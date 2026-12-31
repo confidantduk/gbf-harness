@@ -37,6 +37,11 @@ How to count:
   - Example of the AND shape: Nihuyvintae (Hard), "Activate a Fated Chain" + "Use a damage skill 5 times" on two lines (gbf.wiki, read 2026-10-06).
   - In-game check: the remaining counter above the boss HP bar shows per-condition progress; if one condition completing does not cancel, it is AND.
 - **Co-op: progress is per player.** Omen cancel progress is never pooled across players; every omen in a plan must be clearable by the player's own party. (community, player-confirmed 2026-10-18)
+- **Same word, different counter.** Before crediting an action, match it to the counter's exact wording:
+  - A counter worded "skill DMG" takes skill damage hits only. One worded just "hits" is a separate counter; read it as any hits (player-reported, 2026-12-22). One raid can have both, so never add them together.
+  - A button can make a normal attack. Lancer Origin's Unbound Charge performs a normal attack without using up a turn (gbf.wiki/Lancer_Origin, edited 2026-08-28), so credit it to normal attack and triple attack counters, not to skill hits (counter behaviour player-reported, 2026-12-22).
+  - "Remove a buff" from the foe means dispel (player-reported, 2026-12-22).
+- **A charge attack replaces that unit's normal attack**, so it adds nothing to a triple attack counter. Wizard Origin's Burst Refrain is the usual trap: Abyssal Pact blocks charge bar gain, but Burst Refrain grants C.A. Flash (a charge attack with no bar) and C.A. Reactivation (gbf.wiki/Wizard_Origin, edited 2026-10-04). That turn the MC gives charge attacks and no triple attack (one battle log, 2026-12-29). Use it for charge attack omens; hold it on triple attack ones. It also means a class with no bar gain can still supply charge attacks.
 - Subtract non-attackers: a unit using a control skill that stops it auto-attacking, or a Guarding unit, contributes no hits, no TA and no C.A. that turn.
 - Backline units only enter on death. Their actions are not on demand.
 - "Activate a Fated Chain" needs the bar full in time. Count bar gain per turn from the table above.
@@ -49,6 +54,8 @@ If the player profile has an action taxonomy (which actions count toward which c
 
 - Diamond (N) specials ready when the boss's charge diamonds fill; the omen shows as readied and fires on the boss's next action. A 2026-11-18 battle log showed one turn of warning (readied end of turn 2, fired turn 3). (battle log, one fight)
 - HP-trigger specials fire on crossing the threshold, which in co-op the other players control.
+- **Joining below a trigger does not skip it.** It was readied at the end of the joiner's first turn and hit on turn 2 (battle logs from two Hard raids, one player, December 2026). Joining late means meeting that special with nothing built up: cover turn 2, or join earlier.
+- **Join timing is a full auto lever.** Full auto can't hold skills, so the clean fix is often to enter at the start or near full HP, where setup turns come before the first trigger. In one player's 7 full auto runs of one Hard raid, both joins at 98% HP or above had no deaths and all five later joins lost the front line (player-reported, November 2026). Try this before changing the comp.
 - Unless the diamond count and fill rate are read (raid page, or a battle log from a full-HP start), the turn an omen appears is unknown. Plan cancels as a held reserve, not on fixed turns, and say which omens go uncovered while the reserve is on cooldown. Full auto cannot hold a reserve: it spends every skill as it comes up.
 - Where the wiki and the in-game text disagree on a threshold or cancel number, the in-game text (omen popup, passive text, or battle log `special_skill_indicate`) wins. Example: a raid page said 71 normal attack hits, the in-game passive said 81 (2026-11-18).
 
@@ -84,6 +91,7 @@ Source page last edited 2024-01, so newer classes (Origins) are undocumented. Fl
   - A friend summon cannot be set as the Quick Summon. (community, player-confirmed 2026-10-06)
   - The Quick Summon fires as soon as it is off cooldown, so its first call is turn 1. Full auto cannot hold a summon for a later turn. (community, player-confirmed 2026-10-06)
   - Consequence: any plan that needs a summon called on a specific later turn (e.g. a turn-4 skill refresh) is manual only. For full auto, feed that condition another way.
+- **Toggle scope:** each skill's full auto on/off setting is saved per MC class and per character, and applies in every party (player-confirmed 2026-12-31). Turning a skill off for one fight turns it off everywhere: say so, and list it to switch back after.
 - **Consequence for omens:** auto presses skills as they come off cooldown, not on the omen turn, so a cancel that needs skills or a full charge bar on a specific turn is often missed. Plan full auto omen fights as cancel-or-race (`gbf-team-builder` step 11). (inference from the rules above)
 - **Open question:** whether auto-activated procs count as "use a skill" for omen cancels. Treat as unconfirmed; do not credit them without a source.
 - Check the player profile for their play style (full auto vs manual) per content type; default is either. For a full auto comp, check every skill in it will actually fire.

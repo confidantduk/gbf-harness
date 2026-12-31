@@ -5,6 +5,22 @@
 ## Current best setup
 Date, class and subskills, front, back, main and support summon, grid name, result. Replace it only when a later run beats it.
 
+## Build sheet
+
+The hand-off from planning to building. Complete it and the party can be set in game from this block alone. One line per slot, in the form `gbf-roster` scripts/gbf_index.py reads; text after `|` picks the copy.
+
+```
+# deck 215, element fire, copy from 142, class Kengo
+# subskills: <1>, <2>, <3>   quick summon: s4   support: <name>
+w1 <main weapon>
+w2 <weapon> | <awakening, befoulment value or copy id>
+c1 <front>        c4 and c5 are the back, one per line
+s1 <main summon>
+a1 <sub aura>
+```
+
+Below it, a numbered **Do this before you start** list of what the build can't set, one action per line with the current reading: support summon, manatura, each full auto toggle that must change, charge attacks on or off, guard. Then keys, pendulums and awakenings the source uses against what the player has, and the first in-game check.
+
 ## Locked by the player
 Choices not to reopen (e.g. a fixed summon) and why, dated.
 

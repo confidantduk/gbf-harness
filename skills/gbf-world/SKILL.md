@@ -1,6 +1,6 @@
 ---
 name: gbf-world
-description: "How Granblue Fantasy (GBF) is structured: elements, content families and versions (solo vs raid vs Hard, V1 vs V2), unit and weapon taxonomy, summon slots, combat flow, omen counting, full auto, and which facts go stale and how fast. Use for any GBF mechanics or 'how does X work' question, to work out which fight or unit a name refers to, and before any grid, team or raid recommendation. Pairs with gbf-calc for damage math and gbf-wiki-nav for looking things up."
+description: "How Granblue Fantasy (GBF) is structured: elements, content families and versions (solo vs raid vs Hard, V1 vs V2), unit and weapon taxonomy, summon slots, combat flow, omen counting, full auto, and which facts go stale and how fast. Use for any GBF mechanics or 'how does X work' question, to work out which fight or unit a name refers to, and before any grid, team or raid recommendation. Also use for casual asks about a player's account: 'vibe check my account', 'which element should I build', 'is my dark any good', 'why can't I clear this'. Pairs with gbf-calc for damage math and gbf-wiki-nav for looking things up."
 ---
 
 # GBF World Model
